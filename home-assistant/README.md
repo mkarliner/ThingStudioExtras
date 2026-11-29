@@ -4,7 +4,11 @@ Seven nodes that make a ThingStudio board a Home Assistant device over MQTT disc
 entity nodes in a flow, deploy, and the board shows up in Home Assistant with its sensors, switches and controls. The
 larger example: a shared library, generated compile hooks and an external contract.
 
-**Status:** work in progress: compile-, vector- and MQTT-tested; the hardware pass is partly done (kitchen-sink C3)
+**Frozen, 2026-11-29.** Home Assistant is moving into ThingStudio core as built-in nodes. This set is kept as it is,
+the custom-node version, and is not developed further. Don't install it beside a ThingStudio that has the built-in
+nodes: its `ts_ha` library is then refused and the set is skipped.
+
+**Status:** compile-, vector- and MQTT-tested; the hardware pass is partly done (kitchen-sink C3)
 · **ThingStudio:** App v0.14.0 or later · **Nodes:** `ha device`, `ha sensor`,
 `ha binary sensor`, `ha switch`, `ha number`, `ha select`, `ha button`
 

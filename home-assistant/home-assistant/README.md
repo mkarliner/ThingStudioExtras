@@ -1,5 +1,9 @@
 # Home Assistant nodes for ThingStudio
 
+**Frozen, 2026-11-29.** Home Assistant is moving into ThingStudio core as built-in nodes. This set is kept as it is,
+the custom-node version, and is not developed further. Don't install it beside a ThingStudio that has the built-in
+nodes: its `ts_ha` library is then refused and the set is skipped.
+
 These nodes make a ThingStudio board a Home Assistant device. Put an **ha device** node and a few entity nodes in a
 flow, deploy it, and the board appears in Home Assistant with its sensors, switches and controls, with no YAML and no
 firmware to build. It works over MQTT discovery, so Home Assistant needs an MQTT broker (below).
