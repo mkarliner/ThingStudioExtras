@@ -10,6 +10,7 @@ licence file, not memory.
 |---|---|
 | `home-assistant` | None. Board code uses MicroPython and what the ThingStudio user guide documents. |
 | `wake-on-lan` | None. Board code uses MicroPython and what the ThingStudio user guide documents. |
+| `esp32-cam` | Firmware, not shipped in the bundle: the user flashes [micropython-camera-API](https://github.com/cnadler86/micropython-camera-API) v0.6.2 (tag commit 8df3f70b20e52adad24f3f3de42628366f11cc06), AI_THINKER image, MIT (its LICENSE). The node imports its `camera` module. Image SHA-256 not yet recorded: record it at the first download. |
 
 ## Tools
 
@@ -26,6 +27,7 @@ licence file, not memory.
 | CPython (for ThingStudio's build) | 3.12.16 | PSF-2.0 | uv's managed download (checksummed by uv) | `uv python install 3.12.16` in `home-assistant/test/setup.sh` |
 | ThingStudio (`thingstudio-compile`) | v0.14.0 @ 416f886f | Apache-2.0 | github.com/mkarliner/ThingStudio | `wake-on-lan/THINGSTUDIO_VERSION` (full commit) |
 | MicroPython (unix port) | v1.29.0 @ 0fd6c573 | MIT | github.com/micropython/micropython | `wake-on-lan/test/MICROPYTHON_VERSION` (full commit) |
+| ThingStudio (`thingstudio-compile`) | `main` @ 69ab5bd3 (unreleased) | Apache-2.0 | github.com/mkarliner/ThingStudio | `esp32-cam/THINGSTUDIO_VERSION` (full commit) |
 
 ThingStudio's own build pulls its npm and Python packages from its lockfile and hashed requirements; they're
 ThingStudio's dependencies and are listed in its ledger, not here. `uv` is the device shell's own, not fetched.

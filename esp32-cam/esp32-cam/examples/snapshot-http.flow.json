@@ -1,0 +1,105 @@
+{
+  "formatVersion": 1,
+  "flowName": "snapshot-http",
+  "nodes": [
+    {
+      "id": "firmware-note",
+      "type": "thingstudio/comment",
+      "properties": {
+        "text": "Needs camera firmware. Stock MicroPython and the ThingStudio images have no camera driver. Flash the micropython-camera-API v0.6.2 AI_THINKER image (github.com/cnadler86/micropython-camera-API/releases/tag/v0.6.2) with Tools > Install firmware > Or use your own image file, at 0x1000, then Tools > Install runtime. Then set the WiFi on http in, deploy, and open http://<board>.local/snapshot",
+        "width": 60,
+        "lines": 8
+      }
+    },
+    {
+      "id": "request",
+      "type": "thingstudio/http_in",
+      "properties": {
+        "port": 80,
+        "path": "/snapshot",
+        "method": "GET",
+        "responseTimeoutMs": 10000,
+        "wifiConfigId": "esp32cam-wifi"
+      }
+    },
+    {
+      "id": "snapshot",
+      "type": "esp32cam/snapshot",
+      "properties": {
+        "frameSize": "VGA",
+        "quality": 80,
+        "vflip": false,
+        "hmirror": false,
+        "flash": false,
+        "timeoutMs": 5000
+      }
+    },
+    {
+      "id": "reply",
+      "type": "thingstudio/http_response",
+      "properties": {}
+    }
+  ],
+  "edges": [
+    [
+      "request",
+      0,
+      "snapshot",
+      0
+    ],
+    [
+      "snapshot",
+      0,
+      "reply",
+      0
+    ]
+  ],
+  "layout": {
+    "firmware-note": {
+      "pos": [
+        80,
+        180
+      ]
+    },
+    "request": {
+      "pos": [
+        80,
+        80
+      ],
+      "size": [
+        130,
+        34
+      ]
+    },
+    "snapshot": {
+      "pos": [
+        300,
+        80
+      ],
+      "size": [
+        150,
+        34
+      ]
+    },
+    "reply": {
+      "pos": [
+        520,
+        80
+      ],
+      "size": [
+        130,
+        34
+      ]
+    }
+  },
+  "configs": [
+    {
+      "id": "esp32cam-wifi",
+      "type": "thingstudio/config/wifi",
+      "properties": {
+        "credentialName": "home",
+        "security": "password"
+      }
+    }
+  ]
+}

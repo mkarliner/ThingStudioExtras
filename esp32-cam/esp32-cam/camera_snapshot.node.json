@@ -1,0 +1,79 @@
+{
+  "type": "esp32cam/snapshot",
+  "kind": "transform",
+  "label": "camera snapshot",
+  "group": "hardware",
+  "color": "#e0a030",
+  "bgcolor": "#3d2c0e",
+  "icon": "📷",
+  "description": "Takes a JPEG snapshot from the board's camera for each message and sends it on as bytes in payload, with width and height. Needs the micropython-camera-API firmware (v0.6.2) on the board: stock MicroPython has no camera driver. See the bundle README.",
+  "ports": {
+    "inputs": [
+      { "name": "msg", "type": "any" }
+    ],
+    "outputs": [
+      { "name": "msg", "type": "bytes" }
+    ]
+  },
+  "properties": [
+    {
+      "name": "frameSize",
+      "label": "frame size",
+      "kind": "select",
+      "default": "VGA",
+      "options": [
+        { "value": "QQVGA", "label": "QQVGA 160x120" },
+        { "value": "QVGA", "label": "QVGA 320x240" },
+        { "value": "CIF", "label": "CIF 400x296" },
+        { "value": "VGA", "label": "VGA 640x480" },
+        { "value": "SVGA", "label": "SVGA 800x600" },
+        { "value": "XGA", "label": "XGA 1024x768" },
+        { "value": "HD", "label": "HD 1280x720" },
+        { "value": "SXGA", "label": "SXGA 1280x1024" },
+        { "value": "UXGA", "label": "UXGA 1600x1200" }
+      ],
+      "help": "Picture size. Bigger pictures take longer to capture and send; UXGA is the OV2640's largest."
+    },
+    {
+      "name": "quality",
+      "label": "JPEG quality (%)",
+      "kind": "number",
+      "default": 80,
+      "min": 1,
+      "max": 85,
+      "step": 1,
+      "help": "Higher is better and bigger. Above 85 the pictures get so big that the camera starts dropping frames."
+    },
+    {
+      "name": "vflip",
+      "label": "flip vertically",
+      "kind": "boolean",
+      "default": false,
+      "help": "Turn the picture upside down, for a board mounted the other way up. Turn on mirror horizontally too to rotate it 180 degrees."
+    },
+    {
+      "name": "hmirror",
+      "label": "mirror horizontally",
+      "kind": "boolean",
+      "default": false,
+      "help": "Swap left and right."
+    },
+    {
+      "name": "flash",
+      "label": "flash LED",
+      "kind": "boolean",
+      "default": false,
+      "help": "Light the board's flash LED for each snapshot. On the ESP32-CAM it shares GPIO 4 with the SD card, so no other node can use that pin."
+    },
+    {
+      "name": "timeoutMs",
+      "label": "capture timeout (ms)",
+      "kind": "number",
+      "default": 5000,
+      "min": 100,
+      "max": 60000,
+      "step": 100,
+      "help": "How long to wait for a picture before the node fails. Keep it shorter than an http in node's response timeout."
+    }
+  ]
+}
