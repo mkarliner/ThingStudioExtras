@@ -45,6 +45,13 @@ outside author has:
   a core request.
 - **Core changes go through a request, never a direct edit.** See below.
 
+**Finding a node.** Don't read the whole guide. Start at the "Node reference" section of
+https://docs.thingstudio.net/llms.txt: one line per built-in node, grouped (General, Network, Hardware and so on),
+each linking to that node's page. Open only the pages you need. Take exact property names, defaults and ports from
+the node catalog (https://docs.thingstudio.net/nodes-catalog/) or `thingstudio-compile --describe <kind>`, never
+from memory. If the hardware the task names isn't on the list, check the custom nodes already in this repo and in
+`~/.thingstudio/custom-nodes/`, then ask, or write a custom node; never invent a built-in node.
+
 `home-assistant/docs/working-notes/phase-0-briefing.md` and Phase 0 of the HA plan are the core-side record from
 before this rule, and name core files. They are history, not a source on core.
 
@@ -106,6 +113,11 @@ Rules:
 
 The user guide states the ones a node author meets. These also apply here:
 
+- **Don't block.** The most common custom-node mistake, so it's called out here: one event loop runs every node on
+  the board, so no `time.sleep()`, and no wait on a device without a limit. Wait with `await asyncio.sleep_ms()`; a
+  quick bus read is fine only if it can't hang. A driver ported from a plain MicroPython script usually breaks this.
+  User guide, *Writing custom nodes*, "Don't block" (https://docs.thingstudio.net/custom-nodes/#dont-block; in the
+  published guide from 2026-12-10, not yet in the copy shipped with ThingStudio 0.17.1 or earlier).
 - **Fault handling over the happy path.** One deterministic path, each step a named state with one clear failure.
   No recovery chains. Every failure message says what happened, the figure that names it, and what the user can do.
 - **No trivial implementation that won't scale.** Prefer the comprehensive design, or leave the feature out.
