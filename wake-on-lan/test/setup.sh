@@ -59,7 +59,8 @@ fi
 git -C "$MP_REPO" submodule update --init --recursive   # the submodules at the commits the pin records
 
 make -C "$TS_REPO"
-echo "built: $TS_REPO (ThingStudio at $TS_PIN)"
+(cd "$TS_REPO/editor" && npm run build:cli)   # the check command, editor/dist-cli/thingstudio-compile.mjs
+echo "built: $TS_REPO (ThingStudio at $TS_PIN; check command: $TS_REPO/editor/dist-cli/thingstudio-compile.mjs)"
 
-make -C "$MP_REPO" ports/unix
+make -C "$MP_REPO/ports/unix"
 echo "built: $MP_REPO (MicroPython at $MP_PIN; binary: $MP_REPO/ports/unix/build-standard/micropython)"
