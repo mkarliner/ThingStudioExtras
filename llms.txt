@@ -1,0 +1,30 @@
+# ThingStudioExtras
+
+> Optional custom nodes for ThingStudio, and worked examples for writing your own. Custom nodes need the ThingStudio
+> App; ThingStudio Web has none. To install a set, copy its bundle folder into ~/.thingstudio/custom-nodes/ and click
+> Reload custom nodes in the editor. The built-in nodes are in https://docs.thingstudio.net/llms.txt.
+
+Each line reads: what you want to do -> the node or page that does it: what it is.
+
+## Making your own custom nodes
+
+- Learn how a custom node is built -> [Writing custom nodes](https://docs.thingstudio.net/custom-nodes/index.md)
+- Find a built-in node before writing your own -> [ThingStudio's llms.txt, Node reference](https://docs.thingstudio.net/llms.txt)
+- Check a flow, and the custom nodes in it, without the editor -> [Check a flow without the editor](https://docs.thingstudio.net/check-a-flow/index.md)
+- Don't block the event loop -> [Writing custom nodes, Don't block](https://docs.thingstudio.net/custom-nodes/#dont-block)
+- Copy a small worked example: one node, UDP over the flow's WiFi, a compile hook, a library -> [wake-on-lan: how it works](https://github.com/mkarliner/ThingStudioExtras/blob/main/wake-on-lan/docs/how-it-works.md)
+- Copy a larger worked example: seven nodes, a shared library, generated compile hooks, MQTT, an external contract -> [home-assistant: how it works](https://github.com/mkarliner/ThingStudioExtras/blob/main/home-assistant/docs/how-it-works.md)
+- Write a node for one board's hardware that needs firmware beyond stock MicroPython -> [esp32-cam: how it works](https://github.com/mkarliner/ThingStudioExtras/blob/main/esp32-cam/docs/how-it-works.md)
+- Document a node set the way these are -> [templates](https://github.com/mkarliner/ThingStudioExtras/blob/main/docs/templates/README.md)
+
+## ESP32-CAM
+
+- Take a photo with the board's camera; Serve a camera snapshot over HTTP -> [camera snapshot](https://github.com/mkarliner/ThingStudioExtras/blob/main/esp32-cam/esp32-cam/README.md): `esp32cam/snapshot`. Takes a JPEG snapshot from the board's camera for each message and sends it on as bytes in payload, with width and height. AI Thinker ESP32-CAM only, and needs the micropython-camera-API firmware: stock MicroPython has no camera driver.
+
+## Home Assistant
+
+- Show a board in Home Assistant -> [Home Assistant](https://docs.thingstudio.net/home-assistant/index.md): use ThingStudio's own Home Assistant nodes, listed under Home Assistant in https://docs.thingstudio.net/llms.txt. This set is their earlier custom-node version, frozen while they move into core.
+
+## Wake on LAN
+
+- Wake a computer on the LAN -> [wol](https://github.com/mkarliner/ThingStudioExtras/blob/main/wake-on-lan/wake-on-lan/README.md): `wol/wol`. Sends a Wake-on-LAN magic packet.

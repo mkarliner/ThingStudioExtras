@@ -5,12 +5,14 @@
 #
 # A set is a top-level folder <set>/ holding a bundle <set>/<set>/ with at least one *.node.json. For each set it
 # checks the layout of its docs (its AGENTS.md included), the descriptors' description and help text, that the user docs name every node,
-# and that the bundle's docs don't link out of the bundle. It also checks that the root README indexes every set.
+# and that the bundle's docs don't link out of the bundle. It also checks that the root README indexes every set, and
+# that llms.txt is current (docs/make-llms-txt.py --check).
 #
 # Exit 0 when every check passes. A KNOWN GAP is a problem we know about: it's reported without failing the run, and
 # fails the run once it no longer matches anything, so the entry gets removed.
 
 import glob
+import importlib.util
 import json
 import os
 import re
@@ -92,6 +94,10 @@ def main():
         if '](%s/)' % s not in readme:
             problems.append("README.md: set '%s' isn't in the index" % s)
         check_set(s, problems)
+    spec = importlib.util.spec_from_file_location('make_llms_txt', os.path.join('docs', 'make-llms-txt.py'))
+    llms = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(llms)
+    problems += llms.check()
 
     failed, gaps, used = [], [], set()
     for p in problems:

@@ -1,0 +1,62 @@
+{
+  "about": "The intent phrases behind llms.txt: what someone wants to do, mapped to the node or page that does it. docs/make-llms-txt.py builds llms.txt from this file and the node descriptors; check-docs.py fails when llms.txt is stale or a node has no entry. A guide or pointer url is absolute, or a path in this repository.",
+  "guides": [
+    {
+      "intent": "Learn how a custom node is built",
+      "title": "Writing custom nodes",
+      "url": "https://docs.thingstudio.net/custom-nodes/index.md"
+    },
+    {
+      "intent": "Find a built-in node before writing your own",
+      "title": "ThingStudio's llms.txt, Node reference",
+      "url": "https://docs.thingstudio.net/llms.txt"
+    },
+    {
+      "intent": "Check a flow, and the custom nodes in it, without the editor",
+      "title": "Check a flow without the editor",
+      "url": "https://docs.thingstudio.net/check-a-flow/index.md"
+    },
+    {
+      "intent": "Don't block the event loop",
+      "title": "Writing custom nodes, Don't block",
+      "url": "https://docs.thingstudio.net/custom-nodes/#dont-block"
+    },
+    {
+      "intent": "Copy a small worked example: one node, UDP over the flow's WiFi, a compile hook, a library",
+      "title": "wake-on-lan: how it works",
+      "url": "wake-on-lan/docs/how-it-works.md"
+    },
+    {
+      "intent": "Copy a larger worked example: seven nodes, a shared library, generated compile hooks, MQTT, an external contract",
+      "title": "home-assistant: how it works",
+      "url": "home-assistant/docs/how-it-works.md"
+    },
+    {
+      "intent": "Write a node for one board's hardware that needs firmware beyond stock MicroPython",
+      "title": "esp32-cam: how it works",
+      "url": "esp32-cam/docs/how-it-works.md"
+    },
+    {
+      "intent": "Document a node set the way these are",
+      "title": "templates",
+      "url": "docs/templates/README.md"
+    }
+  ],
+  "nodes": {
+    "esp32cam/snapshot": {
+      "intents": ["Take a photo with the board's camera", "Serve a camera snapshot over HTTP"],
+      "note": "AI Thinker ESP32-CAM only, and needs the micropython-camera-API firmware: stock MicroPython has no camera driver."
+    },
+    "wol/wol": {
+      "intents": ["Wake a computer on the LAN"]
+    }
+  },
+  "pointers": {
+    "home-assistant": {
+      "intent": "Show a board in Home Assistant",
+      "title": "Home Assistant",
+      "url": "https://docs.thingstudio.net/home-assistant/index.md",
+      "text": "use ThingStudio's own Home Assistant nodes, listed under Home Assistant in https://docs.thingstudio.net/llms.txt. This set is their earlier custom-node version, frozen while they move into core."
+    }
+  }
+}

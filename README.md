@@ -22,6 +22,9 @@ Start with the user guide's [Writing custom nodes](https://docs.thingstudio.net/
 a `docs/how-it-works.md` that explains it against the guide. [Wake on LAN](wake-on-lan/docs/how-it-works.md) is one
 node and the place to begin; Home Assistant is the larger example.
 
+[`llms.txt`](llms.txt) is the same index for language models: each line goes from what you want to do to the node or
+guide that does it.
+
 Every set is laid out the same way:
 
 ```
