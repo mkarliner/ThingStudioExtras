@@ -10,6 +10,7 @@ output."), so sets stay comparable.
 | `bundle-README.md` | `<set>/<set>/README.md` | the user |
 | `node-page.md` | `<set>/<set>/docs/<node>.md`, one per node, when the bundle README would get too long | the user |
 | `how-it-works.md` | `<set>/docs/how-it-works.md` | a node author |
+| `set-AGENTS.md` | `<set>/AGENTS.md` | an agent working on the set |
 | `briefing.md` | `<set>/docs/working-notes/briefing-YYYY-MM-DD.md`, or `docs/working-notes/` for repo-wide work | the next session |
 
 Worked examples: `wake-on-lan/` (one node, everything in the bundle README) and `home-assistant/` (seven nodes, a

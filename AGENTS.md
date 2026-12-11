@@ -6,7 +6,7 @@ into `~/.thingstudio/custom-nodes/`.
 
 ## Start of a session
 
-1. Read the set's `README.md`, then its latest briefing in `<set>/docs/working-notes/`: the newest
+1. Read the set's `README.md` and `AGENTS.md`, then its latest briefing in `<set>/docs/working-notes/`: the newest
    `briefing-YYYY-MM-DD.md`, or, before those, the briefing with the latest date in its first line.
 2. Look for another session's uncommitted work before you edit: `git status`, `git diff --stat`, and `date` against
    the times in `ls -lt` of the folders you'll touch. Leave that work alone and say so.
@@ -80,6 +80,7 @@ working notes of the set you're working on, not the others.
 ```
 <set>/
   README.md              the set's landing page (repo view): what it is, status, where everything is
+  AGENTS.md              the set's own rules for agents: commands, spec, tools, secrets, hardware
   THINGSTUDIO_VERSION    the build the set is developed and tested against
   <set>/                 the bundle: exactly what the user copies into ~/.thingstudio/custom-nodes/
     README.md            user docs; docs/<node>.md per node when the set is too big for one page
@@ -156,7 +157,7 @@ A set writes for three readers, in three places:
 |---|---|---|
 | **User:** installs the nodes and uses them | install, minimum ThingStudio, what each node does, a working example, every failure and what to do about it, limits | the bundle: `<set>/<set>/README.md`, plus `<set>/<set>/docs/<node>.md` per node in a bigger set |
 | **Author:** building their own nodes, using this set as the example | how the set is built and why: each file's job, the user-guide sections it relies on, design decisions, how it's tested | `<set>/docs/how-it-works.md` |
-| **Maintainer or agent** | scoping, plan, briefings | `<set>/docs/working-notes/`: history, and may be stale |
+| **Maintainer or agent** | the set's commands, tools and hardware; scoping, plan, briefings | `<set>/AGENTS.md`; `<set>/docs/working-notes/`: history, and may be stale |
 
 `<set>/README.md` is the landing page for someone browsing the repo: two or three sentences, status, minimum
 ThingStudio, and links to the three above. The skeletons are in `docs/templates/`; keep their headings so that sets

@@ -4,7 +4,7 @@
 #   python3 docs/check-docs.py          (from the repository root)
 #
 # A set is a top-level folder <set>/ holding a bundle <set>/<set>/ with at least one *.node.json. For each set it
-# checks the layout of its docs, the descriptors' description and help text, that the user docs name every node,
+# checks the layout of its docs (its AGENTS.md included), the descriptors' description and help text, that the user docs name every node,
 # and that the bundle's docs don't link out of the bundle. It also checks that the root README indexes every set.
 #
 # Exit 0 when every check passes. A KNOWN GAP is a problem we know about: it's reported without failing the run, and
@@ -20,7 +20,13 @@ import sys
 KNOWN_GAPS = [
     (r"^home-assistant/home-assistant/ha_\w+\.node\.json: property '\w+' has no help$",
      'help text to be added to the HA descriptors'),
+    (r'^esp32-cam: no AGENTS\.md$', 'per-set AGENTS.md to be written'),
+    (r'^home-assistant: no AGENTS\.md$', 'per-set AGENTS.md to be written'),
+    (r'^wake-on-lan: no AGENTS\.md$', 'per-set AGENTS.md to be written'),
 ]
+
+# A set's AGENTS.md opens by sending the reader to the root one (docs/templates/set-AGENTS.md).
+AGENTS_OPENING = 'Read the root `AGENTS.md` first'
 
 LINK = re.compile(r'\]\(([^)\s]+)\)')
 
@@ -45,6 +51,13 @@ def check_set(s, problems):
                        (os.path.join(s, 'THINGSTUDIO_VERSION'), 'THINGSTUDIO_VERSION')):
         if not os.path.exists(path):
             problems.append('%s: no %s' % (s, what))
+    agents = os.path.join(s, 'AGENTS.md')
+    if not os.path.exists(agents):
+        problems.append('%s: no AGENTS.md' % s)
+    else:
+        head = open(agents, encoding='utf-8').read().split('\n')[:5]
+        if not any(line.startswith(AGENTS_OPENING) for line in head):
+            problems.append('%s: AGENTS.md should open with "%s"' % (agents, AGENTS_OPENING))
     if os.path.exists(os.path.join(s, 'docs', 'working-notes', 'SPEC.md')):
         problems.append('%s: SPEC.md belongs in docs/, not docs/working-notes/' % s)
 
