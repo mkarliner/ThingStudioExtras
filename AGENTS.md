@@ -43,6 +43,9 @@ node <ts>/editor/dist-cli/thingstudio-compile.mjs --describe <kind>
   it, and fails if a checkout isn't at its pin. A build takes a few minutes.
 - `compile_test.py`: runs the set's flows through `thingstudio-compile` with the bundle installed the way a user
   installs it, and checks the errors and warnings each should give (user guide, "Check a flow without the editor").
+- `docs/testing-custom-nodes.md`: how these tests are built and how to write them for a new set, with the harness
+  `docs/templates/compile_test.py`. Every example flow is a compile case: `check-docs.py` fails if a set's
+  `compile_test.py` doesn't name one.
 - `--describe <kind>`: a built-in node's ports, properties and defaults. It doesn't describe custom nodes, ours
   included (`docs/core-requests/2026-11-26-describe-custom-nodes.md`).
 

@@ -4,7 +4,8 @@
 #   python3 docs/check-docs.py          (from the repository root)
 #
 # A set is a top-level folder <set>/ holding a bundle <set>/<set>/ with at least one *.node.json. For each set it
-# checks the layout of its docs (its AGENTS.md included), the descriptors' description and help text, that the user docs name every node,
+# checks the layout of its docs (its AGENTS.md included), that test/compile_test.py names every example flow, the
+# descriptors' description and help text, that the user docs name every node,
 # and that the bundle's docs don't link out of the bundle. It also checks that the root README indexes every set, and
 # that llms.txt is current (docs/make-llms-txt.py --check).
 #
@@ -57,6 +58,15 @@ def check_set(s, problems):
         head = open(agents, encoding='utf-8').read().split('\n')[:5]
         if not any(line.startswith(AGENTS_OPENING) for line in head):
             problems.append('%s: AGENTS.md should open with "%s"' % (agents, AGENTS_OPENING))
+    test = os.path.join(s, 'test', 'compile_test.py')
+    test_text = open(test, encoding='utf-8').read() if os.path.exists(test) else ''
+    if not test_text:
+        problems.append('%s: no test/compile_test.py' % s)
+    for ex in sorted(glob.glob(os.path.join(bundle, 'examples', '*.flow.json'))):
+        stem = os.path.basename(ex)[:-len('.flow.json')]
+        if test_text and stem not in test_text:
+            problems.append('%s: example %s is not compiled by test/compile_test.py (every example is a test case)'
+                            % (s, os.path.basename(ex)))
     if os.path.exists(os.path.join(s, 'docs', 'working-notes', 'SPEC.md')):
         problems.append('%s: SPEC.md belongs in docs/, not docs/working-notes/' % s)
 

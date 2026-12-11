@@ -142,7 +142,7 @@ the header of each script for the exact command):
 - **Compile** (`test/compile_test.py`): flows through an installed ThingStudio's `thingstudio-compile` (user guide,
   [Check a flow without the editor](https://docs.thingstudio.net/check-a-flow/)), with the bundle loaded as a user
   installs it. It checks a good flow, the hook's error when there's no WiFi, the refusal on a board without WiFi, and
-  that both example flows compile cleanly.
+  that both example flows compile cleanly: no errors and no warnings, with the layout check on (`--strict --layout`).
 - **Board pass:** not yet done. The loopback example (the board wakes itself and prints what it received) and
   `tools/wol-listen.py` are what it uses. The runbook is in `docs/working-notes/continuation-briefing.md`.
 

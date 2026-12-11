@@ -15,6 +15,7 @@ Each line reads: what you want to do -> the node or page that does it: what it i
 - Copy a small worked example: one node, UDP over the flow's WiFi, a compile hook, a library -> [wake-on-lan: how it works](https://github.com/mkarliner/ThingStudioExtras/blob/main/wake-on-lan/docs/how-it-works.md)
 - Copy a larger worked example: seven nodes, a shared library, generated compile hooks, MQTT, an external contract -> [home-assistant: how it works](https://github.com/mkarliner/ThingStudioExtras/blob/main/home-assistant/docs/how-it-works.md)
 - Write a node for one board's hardware that needs firmware beyond stock MicroPython -> [esp32-cam: how it works](https://github.com/mkarliner/ThingStudioExtras/blob/main/esp32-cam/docs/how-it-works.md)
+- Test a node set: compile cases, its library off the board, a board pass; a harness to copy -> [Testing custom nodes](https://github.com/mkarliner/ThingStudioExtras/blob/main/docs/testing-custom-nodes.md)
 - Document a node set the way these are -> [templates](https://github.com/mkarliner/ThingStudioExtras/blob/main/docs/templates/README.md)
 
 ## ESP32-CAM

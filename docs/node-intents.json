@@ -37,6 +37,11 @@
       "url": "esp32-cam/docs/how-it-works.md"
     },
     {
+      "intent": "Test a node set: compile cases, its library off the board, a board pass; a harness to copy",
+      "title": "Testing custom nodes",
+      "url": "docs/testing-custom-nodes.md"
+    },
+    {
       "intent": "Document a node set the way these are",
       "title": "templates",
       "url": "docs/templates/README.md"
