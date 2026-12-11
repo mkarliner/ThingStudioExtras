@@ -48,11 +48,11 @@ node <ts>/editor/dist-cli/thingstudio-compile.mjs --describe <kind>
 - `--describe <kind>`: a built-in node's ports, properties and defaults. It doesn't describe custom nodes, ours
   included (`docs/core-requests/2026-11-26-describe-custom-nodes.md`).
 
-Where `setup.sh` puts the builds (`<ts>`, `<mp>`), and each set's other tests:
+A set's own `AGENTS.md` gives its commands. For the sets without one yet, where `setup.sh` puts the builds (`<ts>`,
+`<mp>`), and each set's other tests:
 
 | Set | `<ts>` | `<mp>` | Other tests |
 |---|---|---|---|
-| esp32-cam | `$WORK/ThingStudio` | none | none |
 | home-assistant | `$WORK/ts` | `$WORK/mp` | hooks, vectors, MQTT |
 | wake-on-lan | `$WORK/ThingStudio` | `$WORK/micropython` | vectors |
 
