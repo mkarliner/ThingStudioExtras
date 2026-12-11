@@ -165,12 +165,11 @@ to an outsider. Add:
 5. B2 for each set, then B3's status.
 6. A7 and A8 review: read the result as a model with no tools would, and cut what doesn't help.
 
-## Decisions for Mike
+## Decisions (Mike, 2026-12-11)
 
-- Where the intent phrases live: (a) `docs/node-intents.json` or (b) a line in each bundle README.
-- HA in `llms.txt`: one pointer to core, or full lines until the move is done.
-- Name of the README section for LLMs.
-- Whether `llms.txt` links use GitHub `blob` URLs or raw URLs.
-- Whether the testing guide lives here (`docs/testing-custom-nodes.md`) or is proposed to core's user guide as a
-  docs request, with Extras keeping only the harness. It's about custom nodes in general, so core's guide may be
-  the better home.
+- Intent phrases live in (a) `docs/node-intents.json`.
+- HA in `llms.txt`: one line pointing to core's pages.
+- The README section for LLMs is headed "For flow authors and LLMs".
+- `llms.txt` links use GitHub `blob` URLs.
+- The testing guide: both. Write `docs/testing-custom-nodes.md` here, and raise a docs core request proposing it for
+  core's user guide.

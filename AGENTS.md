@@ -4,6 +4,74 @@ ThingStudioExtras holds optional add-ons for ThingStudio: custom node bundles (t
 their libraries, tools and tests. Nothing here ships with ThingStudio; a user installs a bundle by copying its folder
 into `~/.thingstudio/custom-nodes/`.
 
+## Start of a session
+
+1. Read the set's `README.md`, then its latest briefing in `<set>/docs/working-notes/`: the newest
+   `briefing-YYYY-MM-DD.md`, or, before those, the briefing with the latest date in its first line.
+2. Look for another session's uncommitted work before you edit: `git status`, `git diff --stat`, and `date` against
+   the times in `ls -lt` of the folders you'll touch. Leave that work alone and say so.
+3. Build the set's pinned ThingStudio (and MicroPython, where its tests use it) with its `test/setup.sh`, in a work
+   folder of your own outside this repository. See Commands.
+
+## Before you finish
+
+Each step's rule is in the section named.
+
+1. `python3 docs/check-docs.py` passes (Documentation), with the docs changed in the same commit as the behaviour.
+2. The set's tests pass, its SPEC vectors included when you touched anything the SPEC defines (Commands, Interface
+   specs).
+3. A briefing for the next session, from `docs/templates/briefing.md`, as `<set>/docs/working-notes/briefing-YYYY-MM-DD.md`
+   (or `docs/working-notes/` for repo-wide work). Update today's if it exists; leave older briefings as they are.
+4. The briefing names every toolchain used and everything fetched, with versions, including what failed
+   (Third-party code).
+5. Don't commit unless Mike asks: give him the `git add` and `git commit` commands, with the message.
+
+## Commands
+
+From the repository root. Each set pins its own ThingStudio build, and the pins differ, so give each set its own
+work folder (`$WORK` below) outside the repository. `setup.sh` refuses a folder inside it.
+
+```
+python3 docs/check-docs.py
+bash <set>/test/setup.sh $WORK
+THINGSTUDIO_COMPILE=<ts>/editor/dist-cli/thingstudio-compile.mjs python3 -B <set>/test/compile_test.py
+node <ts>/editor/dist-cli/thingstudio-compile.mjs --describe <kind>
+```
+
+- `check-docs.py`: the documentation check for every set (Documentation). Stdlib only.
+- `setup.sh`: fetches and builds the set's pinned ThingStudio, and MicroPython's unix port where the set's tests use
+  it, and fails if a checkout isn't at its pin. On an empty work folder the esp32-cam and wake-on-lan scripts clone,
+  find the clone isn't at the pin, and print the `git checkout` to run; run it, then `setup.sh` again (once for
+  ThingStudio and, for wake-on-lan, once more for MicroPython). A build takes a few minutes.
+- `compile_test.py`: runs the set's flows through `thingstudio-compile` with the bundle installed the way a user
+  installs it, and checks the errors and warnings each should give (user guide, "Check a flow without the editor").
+- `--describe <kind>`: a built-in node's ports, properties and defaults. It doesn't describe custom nodes, ours
+  included (`docs/core-requests/2026-11-26-describe-custom-nodes.md`).
+
+Where `setup.sh` puts the builds (`<ts>`, `<mp>`), and each set's other tests:
+
+| Set | `<ts>` | `<mp>` | Other tests |
+|---|---|---|---|
+| esp32-cam | `$WORK/ThingStudio` | none | none |
+| home-assistant | `$WORK/ts` | `$WORK/mp` | hooks, vectors, MQTT |
+| wake-on-lan | `$WORK/ThingStudio` | `$WORK/micropython` | vectors |
+
+```
+python3 home-assistant/tools/build-hooks.py --check
+MICROPYPATH=home-assistant/test/doubles:home-assistant/home-assistant/lib:<mp>/extmod <mp>/ports/unix/build-standard/micropython home-assistant/test/vectors_test.py home-assistant/docs/vectors
+MICROPYPATH=home-assistant/test/doubles:home-assistant/home-assistant/lib:<mp>/extmod <mp>/ports/unix/build-standard/micropython home-assistant/test/mqtt_test.py home-assistant/home-assistant
+python3 wake-on-lan/test/vectors_test.py
+MICROPYPATH=wake-on-lan/wake-on-lan/lib <mp>/ports/unix/build-standard/micropython wake-on-lan/test/vectors_test.py
+```
+
+- `build-hooks.py --check`: the HA compile hooks are generated from `home-assistant/hooks/`; this fails if they're
+  stale. Without `--check` it regenerates them.
+- `vectors_test.py`: the bundle's library against the SPEC's `vectors/`, under the MicroPython the boards run. The HA
+  one also runs under CPython with `PYTHONPATH` in place of `MICROPYPATH`; the wake-on-lan one runs under plain
+  `python3`.
+- `mqtt_test.py`: HA's MQTT side against doubles of `ts_wifi` and `ts_mqtt` written from the user guide. Also runs
+  under CPython with `PYTHONPATH`.
+
 ## Layout: one folder per node set
 
 Each set of related nodes has its own top-level folder, and a session normally works inside one of them. Read the
@@ -19,13 +87,14 @@ working notes of the set you're working on, not the others.
   docs/
     how-it-works.md      the worked example for node authors
     SPEC.md  vectors/    the set's interface contract, when it has one
-    working-notes/       scoping, plan, briefings: history, not docs
+    working-notes/       scoping, plan, briefings (briefing-YYYY-MM-DD.md): history, not docs
   tools/  hooks/  test/  development-only, never copied
 ```
 
 Repo-wide: `README.md` (what Extras is, and the index of sets), `AGENTS.md`, `CLAUDE.md`, `THIRD-PARTY.md` (the
-third-party ledger), `docs/core-requests/` (requests from any set), `docs/templates/` (skeletons for a set's docs) and
-`docs/check-docs.py` (the documentation check).
+third-party ledger), `docs/core-requests/` (requests from any set), `docs/templates/` (skeletons for a set's docs and
+briefings), `docs/working-notes/` (briefs and briefings for repo-wide work) and `docs/check-docs.py` (the
+documentation check).
 
 ## We are a ThingStudio user, not a ThingStudio developer (Mike, 2026-11-25)
 
