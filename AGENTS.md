@@ -154,6 +154,9 @@ Rules:
   guide could do; anything that needed more is a core request, not an explanation.
 - **Docs change in the same commit as the behaviour,** including the minimum ThingStudio line and the root `README.md`
   index when a set is added or its status changes.
+- **Each bundle README has a "For flow authors and LLMs" section** (`docs/templates/bundle-README.md`): a node
+  reference generated from the descriptors by `python3 docs/make-flow-blocks.py`, then by hand the example to start
+  from and the rules a flow author gets wrong. Rerun it when a descriptor changes.
 - **`llms.txt` is generated, never edited by hand.** A new node, or a changed label or description, needs its intent
   phrases in `docs/node-intents.json` and `python3 docs/make-llms-txt.py` in the same commit.
 - **Check:** `python3 docs/check-docs.py` from the repository root. It includes `make-llms-txt.py --check`. Its KNOWN GAP entries are reported without failing,

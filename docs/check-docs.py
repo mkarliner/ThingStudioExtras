@@ -7,7 +7,8 @@
 # checks the layout of its docs (its AGENTS.md included), that test/compile_test.py names every example flow, the
 # descriptors' description and help text, that the user docs name every node,
 # and that the bundle's docs don't link out of the bundle. It also checks that the root README indexes every set, and
-# that llms.txt is current (docs/make-llms-txt.py --check).
+# that llms.txt and each bundle README's node reference are current (docs/make-llms-txt.py and
+# docs/make-flow-blocks.py, --check).
 #
 # Exit 0 when every check passes. A KNOWN GAP is a problem we know about: it's reported without failing the run, and
 # fails the run once it no longer matches anything, so the entry gets removed.
@@ -108,6 +109,10 @@ def main():
     llms = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(llms)
     problems += llms.check()
+    spec = importlib.util.spec_from_file_location('make_flow_blocks', os.path.join('docs', 'make-flow-blocks.py'))
+    blocks = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(blocks)
+    problems += blocks.check()
 
     failed, gaps, used = [], [], set()
     for p in problems:
