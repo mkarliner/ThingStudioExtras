@@ -1,0 +1,53 @@
+From c83658674d89cb48a3b47152936178fd937cc88d Mon Sep 17 00:00:00 2001
+From: Mike Karliner <mike@karliner.net>
+Date: Fri, 11 Dec 2026 16:59:50 +0000
+Subject: [PATCH] User guide: say what type a flow file gives a custom node
+
+Writing flows with an AI assistant, "The flow file", said type is thingstudio/<kind>, which holds only for built-in nodes; nothing said a custom node is named by its descriptor's type. Guessing thingstudio/<name> or a bare <name> fails the check. Requested from ThingStudioExtras (docs/core-requests/2026-12-11-custom-node-type-in-flow-file.md).
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+---
+ docs/user-guide/ai-authoring.md | 5 +++--
+ docs/user-guide/custom-nodes.md | 3 ++-
+ 2 files changed, 5 insertions(+), 3 deletions(-)
+
+diff --git a/docs/user-guide/ai-authoring.md b/docs/user-guide/ai-authoring.md
+index b71fbc1..114d6a3 100644
+--- a/docs/user-guide/ai-authoring.md
++++ b/docs/user-guide/ai-authoring.md
+@@ -72,7 +72,7 @@ A JSON object. These keys matter:
+ | --- | --- |
+ | `formatVersion` | `1` |
+ | `flowName` | A name for the flow. |
+-| `nodes` | `[{ "id", "type", "properties" }]`. `id` is any unique string. `type` is `thingstudio/<kind>`. |
++| `nodes` | `[{ "id", "type", "properties" }]`. `id` is any unique string. `type` is `thingstudio/<kind>` for a built-in node; for a [custom node](#custom-nodes), the `type` in its descriptor, exactly as written there. |
+ | `edges` | `[[fromId, outputNumber, toId, inputNumber]]`. Numbers start at 0, in the order the [catalog](nodes-catalog.md) lists the ports. |
+ | `configs` | `[{ "id", "type", "properties" }]`: shared settings (I2C bus, WiFi, MQTT broker, touch panel). |
+ | `screens` | The pages of any GUI screen, keyed by that node's id. See [GUI](#gui-screens). |
+@@ -283,7 +283,8 @@ Read [GUI nodes](nodes/gui.md) for the details, and copy from
+ If no node does the job and a function node is not enough, write a custom node: `<name>.node.json` and
+ `<name>.node.py`. [Writing custom nodes](custom-nodes.md) is complete on its own (as plain Markdown:
+ https://docs.thingstudio.net/custom-nodes/index.md). The two files go in `~/.thingstudio/custom-nodes/` on the
+-computer running ThingStudio. The check command loads that folder (or the one given with `--custom-nodes <dir>`), so
++computer running ThingStudio. In a flow file, the node's `type` is the `type` in its descriptor, exactly as written
++(for example `custom/doubler`), not `thingstudio/<kind>`. The check command loads that folder (or the one given with `--custom-nodes <dir>`), so
+ check a flow that uses the node: a bad descriptor is reported by file, and the node's wires, properties and compile
+ hook are checked like a built-in's. What the Python does on the board isn't checked: test its body on its own with
+ sample messages.
+diff --git a/docs/user-guide/custom-nodes.md b/docs/user-guide/custom-nodes.md
+index b41ed9c..a4c4d1d 100644
+--- a/docs/user-guide/custom-nodes.md
++++ b/docs/user-guide/custom-nodes.md
+@@ -74,7 +74,8 @@ Example — a node that doubles a numeric payload:
+ 
+ **`type`** (required) — unique id, shaped `namespace/name` (lowercase
+ letters, digits, underscores). Must not start with `thingstudio/` —
+-reserved for built-in nodes.
++reserved for built-in nodes. A flow file names the node by this same
++string, as written: `"type": "custom/doubler"`.
+ 
+ **`kind`** (required) — one of:
+ 
+-- 
+2.43.0
+

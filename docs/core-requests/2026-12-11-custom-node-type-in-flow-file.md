@@ -1,6 +1,8 @@
 # What `type` a flow file gives a custom node
 
-**Type: docs.** Status: written 2026-12-11, not filed.
+**Type: docs.** Status: written 2026-12-11, not filed. The change is drafted as
+`2026-12-11-custom-node-type-in-flow-file.patch` (against ThingStudio `main` @ 7c2f5dd9, `docs/user-guide/` only):
+`git am` it on a branch of ThingStudio and open the pull request.
 
 ## What we were trying to do
 
@@ -33,7 +35,8 @@ An AI assistant writing a flow meets this first.
 
 ## What we need
 
-One sentence in *Writing flows with an AI assistant*, "The flow file" (and the same in "Custom nodes"), proposed text:
+One sentence in *Writing flows with an AI assistant*, "The flow file" (and the same in "Custom nodes", and in
+*Writing custom nodes*' description of `type`), proposed text:
 
 > For a custom node, `type` is the `type` in its descriptor, exactly as written there (for example `custom/doubler`),
 > not `thingstudio/<kind>`.

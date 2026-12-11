@@ -1,6 +1,9 @@
 # A user-guide page on testing custom nodes
 
-**Type: docs.** Status: written 2026-12-11, not filed. Mike, 2026-12-11: keep the guide in Extras and propose it
+**Type: docs.** Status: written 2026-12-11, not filed. The change is drafted as
+`2026-12-11-testing-custom-nodes-guide.patch` (against ThingStudio `main` @ 7c2f5dd9, `docs/user-guide/` only):
+`git am` it on a branch of ThingStudio and open the pull request. The page also needs adding to the site's
+navigation under "Extending and automating"; that file is outside `docs/user-guide/`, so the patch leaves it out. Mike, 2026-12-11: keep the guide in Extras and propose it
 for core's user guide too.
 
 ## What we were trying to do
