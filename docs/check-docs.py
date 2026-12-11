@@ -20,7 +20,6 @@ import sys
 KNOWN_GAPS = [
     (r"^home-assistant/home-assistant/ha_\w+\.node\.json: property '\w+' has no help$",
      'help text to be added to the HA descriptors'),
-    (r'^wake-on-lan: no AGENTS\.md$', 'per-set AGENTS.md to be written'),
 ]
 
 # A set's AGENTS.md opens by sending the reader to the root one (docs/templates/set-AGENTS.md).

@@ -40,28 +40,14 @@ node <ts>/editor/dist-cli/thingstudio-compile.mjs --describe <kind>
 
 - `check-docs.py`: the documentation check for every set (Documentation). Stdlib only.
 - `setup.sh`: fetches and builds the set's pinned ThingStudio, and MicroPython's unix port where the set's tests use
-  it, and fails if a checkout isn't at its pin. On an empty work folder the esp32-cam and wake-on-lan scripts clone,
-  find the clone isn't at the pin, and print the `git checkout` to run; run it, then `setup.sh` again (once for
-  ThingStudio and, for wake-on-lan, once more for MicroPython). A build takes a few minutes.
+  it, and fails if a checkout isn't at its pin. A build takes a few minutes.
 - `compile_test.py`: runs the set's flows through `thingstudio-compile` with the bundle installed the way a user
   installs it, and checks the errors and warnings each should give (user guide, "Check a flow without the editor").
 - `--describe <kind>`: a built-in node's ports, properties and defaults. It doesn't describe custom nodes, ours
   included (`docs/core-requests/2026-11-26-describe-custom-nodes.md`).
 
-A set's own `AGENTS.md` gives its commands. For the sets without one yet, where `setup.sh` puts the builds (`<ts>`,
-`<mp>`), and each set's other tests:
-
-| Set | `<ts>` | `<mp>` | Other tests |
-|---|---|---|---|
-| wake-on-lan | `$WORK/ThingStudio` | `$WORK/micropython` | vectors |
-
-```
-python3 wake-on-lan/test/vectors_test.py
-MICROPYPATH=wake-on-lan/wake-on-lan/lib <mp>/ports/unix/build-standard/micropython wake-on-lan/test/vectors_test.py
-```
-
-- `vectors_test.py`: the bundle's library against the SPEC's `vectors/`, under the MicroPython the boards run, and
-  under plain `python3`.
+`<ts>` is the ThingStudio checkout `setup.sh` builds in `$WORK`. Each set's `AGENTS.md` gives its own commands: where
+the builds go, what a first run needs, and the set's other tests (library vectors, MQTT).
 
 ## Layout: one folder per node set
 
