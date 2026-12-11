@@ -53,24 +53,15 @@ A set's own `AGENTS.md` gives its commands. For the sets without one yet, where 
 
 | Set | `<ts>` | `<mp>` | Other tests |
 |---|---|---|---|
-| home-assistant | `$WORK/ts` | `$WORK/mp` | hooks, vectors, MQTT |
 | wake-on-lan | `$WORK/ThingStudio` | `$WORK/micropython` | vectors |
 
 ```
-python3 home-assistant/tools/build-hooks.py --check
-MICROPYPATH=home-assistant/test/doubles:home-assistant/home-assistant/lib:<mp>/extmod <mp>/ports/unix/build-standard/micropython home-assistant/test/vectors_test.py home-assistant/docs/vectors
-MICROPYPATH=home-assistant/test/doubles:home-assistant/home-assistant/lib:<mp>/extmod <mp>/ports/unix/build-standard/micropython home-assistant/test/mqtt_test.py home-assistant/home-assistant
 python3 wake-on-lan/test/vectors_test.py
 MICROPYPATH=wake-on-lan/wake-on-lan/lib <mp>/ports/unix/build-standard/micropython wake-on-lan/test/vectors_test.py
 ```
 
-- `build-hooks.py --check`: the HA compile hooks are generated from `home-assistant/hooks/`; this fails if they're
-  stale. Without `--check` it regenerates them.
-- `vectors_test.py`: the bundle's library against the SPEC's `vectors/`, under the MicroPython the boards run. The HA
-  one also runs under CPython with `PYTHONPATH` in place of `MICROPYPATH`; the wake-on-lan one runs under plain
-  `python3`.
-- `mqtt_test.py`: HA's MQTT side against doubles of `ts_wifi` and `ts_mqtt` written from the user guide. Also runs
-  under CPython with `PYTHONPATH`.
+- `vectors_test.py`: the bundle's library against the SPEC's `vectors/`, under the MicroPython the boards run, and
+  under plain `python3`.
 
 ## Layout: one folder per node set
 
@@ -121,9 +112,6 @@ each linking to that node's page. Open only the pages you need. Take exact prope
 the node catalog (https://docs.thingstudio.net/nodes-catalog/) or `thingstudio-compile --describe <kind>`, never
 from memory. If the hardware the task names isn't on the list, check the custom nodes already in this repo and in
 `~/.thingstudio/custom-nodes/`, then ask, or write a custom node; never invent a built-in node.
-
-`home-assistant/docs/working-notes/phase-0-briefing.md` and Phase 0 of the HA plan are the core-side record from
-before this rule, and name core files. They are history, not a source on core.
 
 The test for any doubt: could someone who has only installed ThingStudio and read its docs do this? If not, it is
 either a core request or not something to do here.
@@ -225,5 +213,6 @@ And:
 
 ## Secrets
 
-`env.sh` holds Mike's HA token and broker credentials for `home-assistant/tools/`. It is git-ignored and must stay out of commits,
-docs, briefings and chat. Tools read credentials from the environment only.
+`env.sh`, at the repository root, holds Mike's credentials for the sets' tools; each set's `AGENTS.md` says which its
+tools read. It is git-ignored and must stay out of commits, docs, briefings and chat. Tools read credentials from the
+environment only.
