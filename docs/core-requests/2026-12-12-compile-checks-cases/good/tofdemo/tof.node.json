@@ -1,0 +1,14 @@
+{
+  "type": "tofdemo/tof",
+  "kind": "source",
+  "label": "tof",
+  "group": "examples",
+  "description": "Test node for the compile-check cases: a stand-in I2C distance sensor at 0x29. Not a working driver.",
+  "ports": { "outputs": [{ "name": "msg", "type": "number" }] },
+  "properties": [
+    { "name": "bus", "label": "I2C bus", "kind": "number", "default": 0, "help": "I2C bus number." },
+    { "name": "scl", "label": "SCL pin", "kind": "pin", "default": 5, "help": "Clock pin." },
+    { "name": "sda", "label": "SDA pin", "kind": "pin", "default": 4, "help": "Data pin." },
+    { "name": "intervalMs", "label": "read interval (ms)", "kind": "number", "default": 200, "help": "Time between readings." }
+  ]
+}

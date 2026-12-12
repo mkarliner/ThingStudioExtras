@@ -1,0 +1,11 @@
+{
+  "formatVersion": 1,
+  "flowName": "tof-test",
+  "nodes": [
+    { "id": "1", "type": "tofdemo/tof", "properties": {} },
+    { "id": "2", "type": "thingstudio/debug", "properties": {} }
+  ],
+  "edges": [["1", 0, "2", 0]],
+  "layout": { "1": { "pos": [80, 140], "size": [120, 34] }, "2": { "pos": [260, 140], "size": [96, 34] } },
+  "configs": []
+}
