@@ -1,0 +1,47 @@
+From aa212fc41cb867a61b2c6b73667d37592e66fcc8 Mon Sep 17 00:00:00 2001
+From: Mike Karliner <mike@karliner.net>
+Date: Sat, 12 Dec 2026 14:49:48 +0000
+Subject: [PATCH] custom-nodes: a source may return None to skip a reading;
+ what an exception at run time does
+
+emit() returning None already skips the tick (the poll loop runs the chain only
+if msg is not None), and an exception stops the node's chain until the next
+deploy, as the function node page and Debugging say. The custom-nodes page said
+a source 'must return a msg' and didn't cover run-time errors. From
+ThingStudioExtras docs/core-requests/2026-12-12-source-with-no-reading.md.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01Xx4eQZ3Us9nUJyeoRB3p5Z
+---
+ docs/user-guide/custom-nodes.md | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
+
+diff --git a/docs/user-guide/custom-nodes.md b/docs/user-guide/custom-nodes.md
+index 5592182..5f98650 100644
+--- a/docs/user-guide/custom-nodes.md
++++ b/docs/user-guide/custom-nodes.md
+@@ -251,7 +251,8 @@ async def run(msg, properties):
+     print('got:', msg['payload'])
+ ```
+ 
+-Source — called once per `intervalMs`, must return a `msg`:
++Source — called once per `intervalMs`. Return a `msg` to send one, or `None` to send nothing this time
++(a sensor with no valid reading, say); it is called again at the next interval:
+ 
+ ```python
+ async def emit(properties):
+@@ -787,6 +788,11 @@ To test a node beyond that, its logic off the board and its behavior on one, see
+ ThingStudio doesn't check it. A typo surfaces as a runtime error (e.g.
+ `NameError`) reported from the device, attributed to your node.
+ 
++**Run time** — an exception from `run()` or `emit()` is a node error, and a node error stops your
++node's chain. See [Reading a node error](debugging.md#reading-a-node-error). So don't raise for a reading
++that can fail now and then: return `None` from `emit` to skip it, and raise only for a fault the user has
++to fix, with a message that says what to do.
++
+ ## Limitations
+ 
+ A polled `source` node's `emit` runs on a fixed `intervalMs` schedule; an `eventSource` source waits on `wait` instead.
+-- 
+2.47.3
+

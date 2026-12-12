@@ -1,0 +1,33 @@
+From 00d0edd7e7d8b189114fbb31f4ae695a2f656b96 Mon Sep 17 00:00:00 2001
+From: Mike Karliner <mike@karliner.net>
+Date: Sat, 12 Dec 2026 14:48:22 +0000
+Subject: [PATCH] custom-nodes: what a configRef holds in a flow file
+
+A custom node's configRef holds the config's id in a flow file, as a built-in's
+i2cConfigId does; the node gets the config's properties. The guide said only the
+second half. From ThingStudioExtras docs/core-requests/2026-12-12-configref-in-the-flow-file.md.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01Xx4eQZ3Us9nUJyeoRB3p5Z
+---
+ docs/user-guide/custom-nodes.md | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/docs/user-guide/custom-nodes.md b/docs/user-guide/custom-nodes.md
+index 5592182..d6deab0 100644
+--- a/docs/user-guide/custom-nodes.md
++++ b/docs/user-guide/custom-nodes.md
+@@ -387,6 +387,10 @@ I2C node can join the same bus a built-in `i2c`/`bme280` node uses:
+ _i2c = runtime.shared('i2c', properties['bus']['bus'])  # the flow's shared bus, by its number
+ ```
+ 
++In a flow file the property holds the config's `id`, the same as a built-in node's `i2cConfigId`
++(`"bus": "cfg-i2c"`, with `{ "id": "cfg-i2c", "type": "thingstudio/config/i2c-bus", ... }` in `configs`);
++ThingStudio hands your code that config's properties instead.
++
+ The bus/pins come from the config; keep the same `runtime.shared` key a built-in would use so a
+ clash is reported, not silently shared. A network config (WiFi, MQTT broker) gives Python only
+ the credential's name: [The flow's WiFi](#the-flows-wifi-ts_wifi) says how a node reaches the network.
+-- 
+2.47.3
+
