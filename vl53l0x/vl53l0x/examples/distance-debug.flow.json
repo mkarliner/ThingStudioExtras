@@ -1,0 +1,51 @@
+{
+  "formatVersion": 1,
+  "flowName": "vl53l0x distance",
+  "nodes": [
+    {
+      "id": "note",
+      "type": "thingstudio/comment",
+      "properties": {
+        "text": "VL53L0X breakout: VIN to 3V3, GND to GND, SCL to GPIO 5, SDA to GPIO 4. Needs the vl53l0x custom nodes from ThingStudioExtras.",
+        "width": 40,
+        "lines": 4
+      }
+    },
+    {
+      "id": "tof",
+      "type": "vl53l0x/vl53l0x",
+      "properties": {
+        "i2cConfigId": "i2c0",
+        "profile": "default",
+        "intervalMs": 500
+      }
+    },
+    {
+      "id": "show",
+      "type": "thingstudio/debug",
+      "properties": {
+        "fullMessage": false
+      }
+    }
+  ],
+  "edges": [
+    ["tof", 0, "show", 0]
+  ],
+  "configs": [
+    {
+      "id": "i2c0",
+      "type": "thingstudio/config/i2c-bus",
+      "properties": {
+        "bus": 0,
+        "scl": 5,
+        "sda": 4,
+        "freq": 100000
+      }
+    }
+  ],
+  "layout": {
+    "note": { "pos": [0, 0] },
+    "tof": { "pos": [0, 140] },
+    "show": { "pos": [260, 140] }
+  }
+}

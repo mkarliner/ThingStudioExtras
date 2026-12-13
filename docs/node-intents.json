@@ -37,6 +37,11 @@
       "url": "esp32-cam/docs/how-it-works.md"
     },
     {
+      "intent": "Port a driver from Arduino or another platform, and check the port without the hardware",
+      "title": "vl53l0x: how it works",
+      "url": "vl53l0x/docs/how-it-works.md"
+    },
+    {
       "intent": "Test a node set: compile cases, its library off the board, a board pass; a harness to copy",
       "title": "Testing custom nodes",
       "url": "docs/testing-custom-nodes.md"
@@ -54,6 +59,9 @@
     },
     "wol/wol": {
       "intents": ["Wake a computer on the LAN"]
+    },
+    "vl53l0x/vl53l0x": {
+      "intents": ["Measure a distance", "Detect something in front of the board", "Read a VL53L0X time-of-flight sensor"]
     }
   },
   "pointers": {

@@ -1,0 +1,79 @@
+{
+  "type": "vl53l0x/vl53l0x",
+  "kind": "source",
+  "label": "vl53l0x",
+  "group": "hardware",
+  "color": "#2f9e8f",
+  "bgcolor": "#123b36",
+  "icon": "↔",
+  "description": "Measures distance with a VL53L0X time-of-flight sensor at 0x29 on an I2C bus, once per interval, and sends it in millimetres. Sends nothing when the sensor sees no target. One sensor per I2C bus. See the bundle README.",
+  "ports": {
+    "outputs": [
+      {
+        "name": "msg",
+        "type": "number"
+      }
+    ]
+  },
+  "properties": [
+    {
+      "name": "i2cConfigId",
+      "label": "I2C bus",
+      "kind": "configRef",
+      "configType": "thingstudio/config/i2c-bus",
+      "default": ""
+    },
+    {
+      "name": "profile",
+      "label": "range profile",
+      "kind": "select",
+      "default": "default",
+      "options": [
+        {
+          "value": "default",
+          "label": "default: 30 mm to 1.2 m (33 ms per reading)"
+        },
+        {
+          "value": "long",
+          "label": "long range: 30 mm to 2 m, in the dark (33 ms per reading)"
+        },
+        {
+          "value": "accuracy",
+          "label": "high accuracy: 30 mm to 1.2 m, within 3% (200 ms per reading)"
+        },
+        {
+          "value": "speed",
+          "label": "high speed: 30 mm to 1.2 m, within 5% (20 ms per reading)"
+        }
+      ],
+      "help": "Trades range, accuracy and time per measurement. Long range only reaches 2 m indoors without strong light, and is noisier. The time in brackets is how long one reading takes."
+    },
+    {
+      "name": "intervalMs",
+      "label": "interval (ms)",
+      "kind": "number",
+      "default": 500,
+      "min": 50,
+      "max": 3600000,
+      "step": 1,
+      "help": "How often to measure, 50 ms or more. One measurement takes 20 to 200 ms, depending on the range profile."
+    },
+    {
+      "name": "offsetMm",
+      "label": "offset (mm)",
+      "kind": "number",
+      "default": 0,
+      "min": -500,
+      "max": 500,
+      "step": 1,
+      "help": "Subtracted from every reading, to calibrate this sensor. Hold a flat card a known distance from the sensor's windows and enter how much longer the reading is: 50 if it shows 150 at 100 mm."
+    },
+    {
+      "name": "nodeId",
+      "label": "node id",
+      "kind": "nodeId",
+      "default": "",
+      "help": "Filled in by ThingStudio: the node reports its status dot under this id."
+    }
+  ]
+}

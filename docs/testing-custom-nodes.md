@@ -104,10 +104,10 @@ A board pass shows what neither level above can: the real network, the real hard
 Every set here follows these levels; each set's `AGENTS.md` has its commands, and its `docs/how-it-works.md` its
 "Testing" section.
 
-| Level | `wake-on-lan` | `home-assistant` | `esp32-cam` |
-|---|---|---|---|
-| 1. Compile | `test/compile_test.py` | `test/compile_test.py` | `test/compile_test.py` |
-| 2. Off the board | `test/vectors_test.py` against `docs/vectors/` (SPEC) | `test/vectors_test.py` (SPEC), `test/mqtt_test.py` with `test/doubles/` | none: no library |
-| 3. On a board | `examples/wol-loopback.flow.json`, `tools/wol-listen.py`, runbook in its briefing | plan task 1.9 in its briefing, `tools/ha-cleanup.py` | the example flow, done 2026-12-06 |
+| Level | `wake-on-lan` | `home-assistant` | `esp32-cam` | `vl53l0x` |
+|---|---|---|---|---|
+| 1. Compile | `test/compile_test.py` | `test/compile_test.py` | `test/compile_test.py` | `test/compile_test.py` |
+| 2. Off the board | `test/vectors_test.py` against `docs/vectors/` (SPEC) | `test/vectors_test.py` (SPEC), `test/mqtt_test.py` with `test/doubles/` | none: no library | `test/vectors_test.py` against the original Arduino library (`tools/make-reference.sh`), `test/node_test.py` with doubles |
+| 3. On a board | `examples/wol-loopback.flow.json`, `tools/wol-listen.py`, runbook in its briefing | plan task 1.9 in its briefing, `tools/ha-cleanup.py` | the example flow, done 2026-12-06 | runbook in its briefing, not done yet |
 
 `docs/check-docs.py` fails when a set's `test/compile_test.py` doesn't name every one of its example flows.

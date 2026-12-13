@@ -12,6 +12,7 @@ it needs.
 | [Home Assistant](home-assistant/) | `ha device`, `ha sensor`, `ha binary sensor`, `ha switch`, `ha number`, `ha select`, `ha button` | frozen: moving into ThingStudio core | v0.14.0 or later |
 | [Wake on LAN](wake-on-lan/) | `wol` | work in progress | v0.14.0 or newer |
 | [ESP32-CAM](esp32-cam/) | `camera snapshot` | tested on hardware; needs third-party camera firmware | `main` @ 69ab5bd3, unreleased |
+| [VL53L0X](vl53l0x/) | `vl53l0x` | work in progress: not yet run on a sensor | v0.17.3 or later |
 
 Custom nodes need the ThingStudio App; ThingStudio Web has none.
 
