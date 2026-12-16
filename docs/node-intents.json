@@ -69,7 +69,7 @@
       "intent": "Show a board in Home Assistant",
       "title": "Home Assistant",
       "url": "https://docs.thingstudio.net/home-assistant/index.md",
-      "text": "use ThingStudio's own Home Assistant nodes, listed under Home Assistant in https://docs.thingstudio.net/llms.txt. This set is their earlier custom-node version, frozen while they move into core."
+      "text": "use ThingStudio's own Home Assistant nodes, listed under Home Assistant in https://docs.thingstudio.net/llms.txt. This set is their earlier custom-node version, frozen: they are built in since v0.16.0."
     }
   }
 }

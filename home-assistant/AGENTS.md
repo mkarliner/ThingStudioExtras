@@ -4,7 +4,7 @@ Read the root `AGENTS.md` first: its rules hold here. This file adds only what i
 
 ## Status
 
-**Frozen since 2026-11-29:** Home Assistant is moving into ThingStudio core as built-in nodes, and this set isn't
+**Frozen since 2026-11-29:** Home Assistant is built into ThingStudio since v0.16.0, and this set isn't
 developed further. Change it only when Mike asks. Compile-, vector- and MQTT-tested; the hardware pass is partly done.
 Pinned to ThingStudio v0.14.0 (416f886f). Latest briefing: `docs/working-notes/continuation-briefing.md`.
 

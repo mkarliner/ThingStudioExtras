@@ -12,9 +12,9 @@ camera and sends it on, so a flow can serve a picture to a browser, post it some
 
 - **A board with a camera that the node knows.** For now that's the AI Thinker ESP32-CAM (OV2640 camera, 4 MB PSRAM),
   picked by hand in the editor as **AI Thinker ESP32-CAM**. On any other board the compile refuses the node.
-- **ThingStudio with the ESP32-CAM board definition.** It isn't in a release yet: it's on `main` from
-  2026-12-06 (commit `69ab5bd3`). See [From source](https://docs.thingstudio.net/installation-details/#from-source)
-  and its "A feature that isn't released yet". Custom nodes need the ThingStudio App; ThingStudio Web has none.
+- **ThingStudio App v0.17.0 or later**, the first release with the ESP32-CAM board definition. See
+  [Install ThingStudio](https://docs.thingstudio.net/getting-started/#step-1-install-thingstudio). ThingStudio Web
+  won't do: it has no custom nodes.
 - **Firmware with a camera driver.** Stock MicroPython has no camera module, and neither does the ThingStudio custom
   image, so the board's default build (which **Install firmware…** preselects for this board) can't take pictures.
   The node is written for the [micropython-camera-API](https://github.com/cnadler86/micropython-camera-API) driver

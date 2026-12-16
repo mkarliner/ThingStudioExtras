@@ -4,8 +4,8 @@ Read the root `AGENTS.md` first: its rules hold here. This file adds only what i
 
 ## Status
 
-Tested on an AI Thinker ESP32-CAM (2026-12-06). Pinned to ThingStudio `main` @ 69ab5bd3, which isn't in a release
-yet. Latest briefing: `docs/working-notes/briefing.md`.
+Tested on an AI Thinker ESP32-CAM (2026-12-06). Pinned to ThingStudio `main` @ 69ab5bd3, first released in
+v0.17.0. Latest briefing: `docs/working-notes/briefing.md`.
 
 ## Commands
 

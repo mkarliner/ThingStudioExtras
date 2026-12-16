@@ -25,7 +25,7 @@ Each line reads: what you want to do -> the node or page that does it: what it i
 
 ## Home Assistant
 
-- Show a board in Home Assistant -> [Home Assistant](https://docs.thingstudio.net/home-assistant/index.md): use ThingStudio's own Home Assistant nodes, listed under Home Assistant in https://docs.thingstudio.net/llms.txt. This set is their earlier custom-node version, frozen while they move into core.
+- Show a board in Home Assistant -> [Home Assistant](https://docs.thingstudio.net/home-assistant/index.md): use ThingStudio's own Home Assistant nodes, listed under Home Assistant in https://docs.thingstudio.net/llms.txt. This set is their earlier custom-node version, frozen: they are built in since v0.16.0.
 
 ## VL53L0X
 

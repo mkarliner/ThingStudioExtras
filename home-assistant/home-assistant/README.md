@@ -1,8 +1,10 @@
 # Home Assistant nodes for ThingStudio
 
-**Frozen, 2026-11-29.** Home Assistant is moving into ThingStudio core as built-in nodes. This set is kept as it is,
-the custom-node version, and is not developed further. Don't install it beside a ThingStudio that has the built-in
-nodes: its `ts_ha` library is then refused and the set is skipped.
+**Frozen: use the built-in nodes instead.** ThingStudio has had its own
+[Home Assistant nodes](https://docs.thingstudio.net/home-assistant/) since v0.16.0. This set is the earlier custom-node
+version, kept as it is and not developed further. Don't install it on v0.16.0 or later: its `ts_ha` library is refused
+and the set is skipped. If you already use it, see
+[Upgrading](https://docs.thingstudio.net/home-assistant/#upgrading-from-the-custom-node-bundle).
 
 These nodes make a ThingStudio board a Home Assistant device. Put an **ha device** node and a few entity nodes in a
 flow, deploy it, and the board appears in Home Assistant with its sensors, switches and controls, with no YAML and no
@@ -22,7 +24,7 @@ The nodes are in the palette's **home assistant** group.
 
 ## What you need
 
-- **ThingStudio App v0.14.0 or later**, installed the user guide's normal way (*Getting started*, "Step 1: Install
+- **ThingStudio App v0.14.0 up to, not including, v0.16.0**, installed the user guide's normal way (*Getting started*, "Step 1: Install
   ThingStudio"). ThingStudio Web, the browser version, won't do: it has no custom nodes.
 - **A board with WiFi**, set up in ThingStudio as the user guide describes. The nodes were developed on an ESP32-C3
   and an ESP32-S3.
