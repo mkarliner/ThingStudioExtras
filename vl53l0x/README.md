@@ -4,8 +4,8 @@ One node, `vl53l0x`, that reads the distance from a VL53L0X laser time-of-flight
 at a fixed interval. It's the worked example of a node built on a driver ported from another platform's library
 (Pololu's Arduino library): made non-blocking, and checked against the original off the board.
 
-**Status:** work in progress: compile- and simulator-tested, not yet run on hardware · **ThingStudio:** v0.17.3
-(a09d3432, 2026-12-11) · **Nodes:** `vl53l0x`
+**Status:** work in progress: compile- and simulator-tested, and run with a sensor on the kitchen-sink board
+(ESP32-C3); the full hardware pass is still to do · **ThingStudio:** v0.17.3 (a09d3432, 2026-12-11) · **Nodes:** `vl53l0x`
 
 | Doc | For |
 |---|---|

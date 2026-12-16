@@ -157,8 +157,8 @@ and an I2C bus config. Every example compiles clean in this set's tests.
   cover-glass (crosstalk) calibrations: set **offset (mm)** instead. Crosstalk from a cover glass makes the error
   change with distance, which a fixed offset can't correct.
 - **Settings are fixed per deploy.** Change the profile in the property panel and redeploy.
-- **Tested on hardware only briefly:** a smoke test on 2026-12-13, which found the sensor reading about 50 mm long at
-  100, 200 and 300 mm, the reason for **offset (mm)**. The full hardware pass is still to do.
+- **Tested on hardware only briefly:** a smoke test on the kitchen-sink board (ESP32-C3), which found the sensor
+  reading about 50 mm long at 100, 200 and 300 mm, the reason for **offset (mm)**. The full hardware pass is still to do.
 
 ## Licences
 

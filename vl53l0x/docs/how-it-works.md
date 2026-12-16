@@ -88,9 +88,9 @@ directly.
   port writes every profile setting at each set-up instead; a test checks that each profile after each other one ends
   up as if fresh.
 - **A user offset, applied in the node.** On the first sensor tried, every reading was about 50 mm long (Mike,
-  2026-12-13). ST's full API corrects each chip by an offset stored in it at the factory; Pololu's library doesn't,
-  and the port matches Pololu. Reading that stored offset correctly needs ST's API, which the set doesn't pin, so
-  the node takes an `offsetMm` property and subtracts it in `vl53l0x.node.py`, leaving the driver matching Pololu
+  2026-12-13). The chip holds a factory offset, which neither Pololu's library nor the port touches, and data for a
+  further correction, which neither applies. On that sensor the further correction is only 12 mm, so it wouldn't fix
+  the error (`tools/read-factory-offset.py` prints both figures). So the node takes an `offsetMm` property and subtracts it in `vl53l0x.node.py`, leaving the driver matching Pololu
   register for register. It also covers what a factory value couldn't: a cover window in front of the sensor.
 - **No address property.** A VL53L0X always starts at 0x29; changing it needs the XSHUT pin wired, to bring sensors up
   one at a time. Without that, an address property would only invite a wrong value. One sensor per bus is enforced at
@@ -127,7 +127,8 @@ Three levels, as `docs/testing-custom-nodes.md` in the repository describes:
      with another task still running), and the readings that mean no distance.
    - `test/node_test.py` runs `vl53l0x.node.py` as the guide describes a node's Python running, with doubles for
      `runtime` and `machine`, and checks every status and console line, and that the node recovers.
-3. **On a board:** not done yet. The runbook is in the latest briefing.
+3. **On a board:** run with a sensor on the kitchen-sink board; the full pass is still to do. The runbook is in the
+   latest briefing.
 
 The simulated sensor finishes everything at once and is only as right as its few rules; it can't show timing, noise,
 or that the range status is read correctly from a real chip. That's the hardware pass.

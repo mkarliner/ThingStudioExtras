@@ -9,10 +9,10 @@ it needs.
 
 | Set | Nodes | Status | ThingStudio |
 |---|---|---|---|
-| [Home Assistant](home-assistant/) | `ha device`, `ha sensor`, `ha binary sensor`, `ha switch`, `ha number`, `ha select`, `ha button` | frozen: moving into ThingStudio core | v0.14.0 or later |
+| [Home Assistant](home-assistant/) | `ha device`, `ha sensor`, `ha binary sensor`, `ha switch`, `ha number`, `ha select`, `ha button` | frozen: built into ThingStudio since v0.16.0, so [use the built-in nodes](https://docs.thingstudio.net/home-assistant/) | v0.14.0 up to, not including, v0.16.0 |
 | [Wake on LAN](wake-on-lan/) | `wol` | work in progress | v0.14.0 or newer |
-| [ESP32-CAM](esp32-cam/) | `camera snapshot` | tested on hardware; needs third-party camera firmware | `main` @ 69ab5bd3, unreleased |
-| [VL53L0X](vl53l0x/) | `vl53l0x` | work in progress: not yet run on a sensor | v0.17.3 or later |
+| [ESP32-CAM](esp32-cam/) | `camera snapshot` | tested on hardware; needs third-party camera firmware | v0.17.0 or later |
+| [VL53L0X](vl53l0x/) | `vl53l0x` | work in progress: run on the kitchen-sink board, full hardware pass still to do | v0.17.3 or later |
 
 Custom nodes need the ThingStudio App; ThingStudio Web has none.
 
