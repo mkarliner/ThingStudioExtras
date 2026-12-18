@@ -17,9 +17,9 @@ request (AGENTS.md, Core requests), not a reason to look elsewhere.
 ## Steps
 
 1. **Re-pin every set** to the ThingStudio commit that adds `--spec-versions`:
-   `<commit, filled in once Mike has pushed it>`. Update each `<set>/THINGSTUDIO_VERSION`, run `setup.sh` into a
-   fresh work folder per set, and re-run each set's tests at the new pin. A set whose tests fail at the new pin
-   stops here, with a briefing saying what broke.
+   `d8b08089b4c0bfffc886a98ed9f548a4ba70b410` (2026-12-18, on ThingStudio `main`). Update each
+   `<set>/THINGSTUDIO_VERSION`, run `setup.sh` into a fresh work folder per set, and re-run each set's tests at
+   the new pin. A set whose tests fail at the new pin stops here, with a briefing saying what broke.
 2. **`package.json` per set**, as the guide says. `requires` comes from `--spec-versions` of that set's own pinned
    build and the guide's kinds table, so it's computed, not typed. The set's bundle folder goes under
    `custom-nodes/`; example flows go in a top-level `examples/` (the bundles keep theirs inside today: decide whether
@@ -41,4 +41,4 @@ users until it does; build and check it against the guide.
 
 ## Blocked on
 
-Step 1 waits for the ThingStudio commit hash. Step 4 waits for Mike.
+Step 4 waits for Mike, and so does the choice of where the zips are hosted.
