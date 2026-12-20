@@ -12,9 +12,11 @@ camera and sends it on, so a flow can serve a picture to a browser, post it some
 
 - **A board with a camera that the node knows.** For now that's the AI Thinker ESP32-CAM (OV2640 camera, 4 MB PSRAM),
   picked by hand in the editor as **AI Thinker ESP32-CAM**. On any other board the compile refuses the node.
-- **ThingStudio App v0.17.0 or later**, the first release with the ESP32-CAM board definition. See
-  [Install ThingStudio](https://docs.thingstudio.net/getting-started/#step-1-install-thingstudio). ThingStudio Web
-  won't do: it has no custom nodes.
+- **The ThingStudio App, with these specs:** `node-descriptor` 2.0, `runtime-api` 1.0, `node-compile-context` 1.0, `flow-file` 1.0. The set depends on these, not on a ThingStudio release
+  ([*Publishing add-ons*, "`requires`"](https://docs.thingstudio.net/publishing-add-ons/#requires)); it is tested with ThingStudio `main` @ d8b08089 (2026-12-18). `thingstudio-compile --spec-versions` prints the
+  specs a ThingStudio build has ([*Check a flow without the editor*](https://docs.thingstudio.net/check-a-flow/), "Options"). ThingStudio Web has no custom nodes.
+  The board definition is built in, not a spec: **AI Thinker ESP32-CAM** is in the board list from v0.17.0. See
+  [Install ThingStudio](https://docs.thingstudio.net/getting-started/#step-1-install-thingstudio).
 - **Firmware with a camera driver.** Stock MicroPython has no camera module, and neither does the ThingStudio custom
   image, so the board's default build (which **Install firmware…** preselects for this board) can't take pictures.
   The node is written for the [micropython-camera-API](https://github.com/cnadler86/micropython-camera-API) driver

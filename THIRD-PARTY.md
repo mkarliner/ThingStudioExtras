@@ -26,10 +26,10 @@ licence file, not memory.
 | ThingStudio (`thingstudio-compile`) | v0.14.0 (`main` @ 416f886f) | Apache-2.0 | github.com/mkarliner/ThingStudio | `home-assistant/THINGSTUDIO_VERSION` (full commit) |
 | MicroPython (unix port) | v1.29.0 @ 0fd6c573 | MIT | github.com/micropython/micropython | `home-assistant/test/MICROPYTHON_VERSION` (full commit) |
 | CPython (for ThingStudio's build) | 3.12.16 | PSF-2.0 | uv's managed download (checksummed by uv) | `uv python install 3.12.16` in `home-assistant/test/setup.sh` |
-| ThingStudio (`thingstudio-compile`) | v0.14.0 @ 416f886f | Apache-2.0 | github.com/mkarliner/ThingStudio | `wake-on-lan/THINGSTUDIO_VERSION` (full commit) |
+| ThingStudio (`thingstudio-compile`) | `main` @ d8b08089 (2026-12-18, 20 commits after v0.17.3) | Apache-2.0 | github.com/mkarliner/ThingStudio | `wake-on-lan/THINGSTUDIO_VERSION` (full commit) |
 | MicroPython (unix port) | v1.29.0 @ 0fd6c573 | MIT | github.com/micropython/micropython | `wake-on-lan/test/MICROPYTHON_VERSION` (full commit) |
-| ThingStudio (`thingstudio-compile`) | `main` @ 69ab5bd3 (first released in v0.17.0) | Apache-2.0 | github.com/mkarliner/ThingStudio | `esp32-cam/THINGSTUDIO_VERSION` (full commit) |
-| ThingStudio (`thingstudio-compile`) | v0.17.3 @ a09d3432 | Apache-2.0 | github.com/mkarliner/ThingStudio | `vl53l0x/THINGSTUDIO_VERSION` (full commit) |
+| ThingStudio (`thingstudio-compile`) | `main` @ d8b08089 (2026-12-18, 20 commits after v0.17.3) | Apache-2.0 | github.com/mkarliner/ThingStudio | `esp32-cam/THINGSTUDIO_VERSION` (full commit) |
+| ThingStudio (`thingstudio-compile`) | `main` @ d8b08089 (2026-12-18, 20 commits after v0.17.3) | Apache-2.0 | github.com/mkarliner/ThingStudio | `vl53l0x/THINGSTUDIO_VERSION` (full commit) |
 | MicroPython (unix port) | v1.29.0 @ 0fd6c573 | MIT | github.com/micropython/micropython | `vl53l0x/test/MICROPYTHON_VERSION` (full commit) |
 | Pololu vl53l0x-arduino (compiled into `tools/make-reference.sh`'s reference) | 1.3.1 @ 9f3773cb | MIT; ST parts BSD 3-clause | github.com/pololu/vl53l0x-arduino | `vl53l0x/test/POLOLU_VERSION` (full commit) |
 

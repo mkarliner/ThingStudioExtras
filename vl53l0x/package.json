@@ -1,0 +1,20 @@
+{
+  "formatVersion": "1.0",
+  "id": "vl53l0x",
+  "name": "VL53L0X distance sensor",
+  "summary": "A node that reads distance in millimetres from a VL53L0X time-of-flight sensor over I2C.",
+  "docs": "https://github.com/mkarliner/ThingStudioExtras/tree/main/vl53l0x",
+  "version": "0.1.0",
+  "requires": {
+    "flow-file": "1.0",
+    "library-format": "1.0",
+    "node-compile-context": "1.0",
+    "node-descriptor": "2.0",
+    "runtime-api": "1.0"
+  },
+  "contains": [
+    "custom-nodes",
+    "examples"
+  ],
+  "hasCode": true
+}

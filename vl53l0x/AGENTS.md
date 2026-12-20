@@ -4,8 +4,8 @@ Read the root `AGENTS.md` first: its rules hold here. This file adds only what i
 
 ## Status
 
-Compile-tested, tested off the board, and run with a sensor on the kitchen-sink board (Mike). Pinned to ThingStudio
-v0.17.3 (a09d3432). Open for work: the full hardware pass is next. Latest briefing: `docs/working-notes/briefing-2026-12-13.md`.
+Compile-tested, tested off the board, and run with a sensor on the kitchen-sink board (Mike). Pinned to ThingStudio `main` @
+d8b08089 (2026-12-18). Open for work: the full hardware pass is next. Latest briefing: `docs/working-notes/briefing-2026-12-13.md`.
 
 ## Commands
 

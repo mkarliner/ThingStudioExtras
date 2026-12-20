@@ -1,6 +1,6 @@
 # The ThingStudio build this node set is developed and tested against.
 # Change it when the set moves to a newer build; the bundle README names the minimum for users.
 # commit is the full hash: test/setup.sh checks out exactly this and fails on anything else.
-tag: v0.17.3 (setup.sh checks only the commit below)
+tag: none (20 commits after v0.17.3; the first commit with thingstudio-compile --spec-versions, not yet in a release)
 branch: main
-commit: a09d3432d7c01a37aa980a376fc6cf1f41b31c24 (2026-12-11)
+commit: d8b08089b4c0bfffc886a98ed9f548a4ba70b410 (2026-12-18)

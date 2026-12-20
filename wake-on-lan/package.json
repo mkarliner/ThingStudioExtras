@@ -1,0 +1,20 @@
+{
+  "formatVersion": "1.0",
+  "id": "wake-on-lan",
+  "name": "Wake-on-LAN",
+  "summary": "A node that sends a Wake-on-LAN magic packet to wake a computer on the board's network.",
+  "docs": "https://github.com/mkarliner/ThingStudioExtras/tree/main/wake-on-lan",
+  "version": "0.1.0",
+  "requires": {
+    "flow-file": "1.0",
+    "library-format": "1.0",
+    "node-compile-context": "1.0",
+    "node-descriptor": "2.0",
+    "runtime-api": "1.0"
+  },
+  "contains": [
+    "custom-nodes",
+    "examples"
+  ],
+  "hasCode": true
+}

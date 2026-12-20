@@ -7,7 +7,7 @@ firmware beyond stock MicroPython.
 **Firmware required:** the board must run [micropython-camera-API](https://github.com/cnadler86/micropython-camera-API)
 v0.6.2 (AI_THINKER image), not stock MicroPython or a ThingStudio image, which have no camera driver.
 
-**Status:** tested on hardware (AI Thinker ESP32-CAM, 2026-12-06); needs third-party camera firmware · **ThingStudio:** v0.17.0
+**Status:** tested on hardware (AI Thinker ESP32-CAM, 2026-12-06); needs third-party camera firmware · **Needs:** `node-descriptor` 2.0, `runtime-api` 1.0, `node-compile-context` 1.0, `flow-file` 1.0, and the built-in AI Thinker ESP32-CAM board (since v0.17.0); tested with ThingStudio `main` @ d8b08089 (2026-12-18)
 or later · **Nodes:** `camera snapshot`
 
 | Doc | For |

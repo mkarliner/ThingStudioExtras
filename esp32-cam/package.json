@@ -1,0 +1,19 @@
+{
+  "formatVersion": "1.0",
+  "id": "esp32-cam",
+  "name": "ESP32-CAM camera snapshot",
+  "summary": "A node that takes a JPEG picture with the AI Thinker ESP32-CAM's camera for each message, so a flow can serve or send it. Needs third-party camera firmware.",
+  "docs": "https://github.com/mkarliner/ThingStudioExtras/tree/main/esp32-cam",
+  "version": "1.0.0",
+  "requires": {
+    "flow-file": "1.0",
+    "node-compile-context": "1.0",
+    "node-descriptor": "2.0",
+    "runtime-api": "1.0"
+  },
+  "contains": [
+    "custom-nodes",
+    "examples"
+  ],
+  "hasCode": true
+}

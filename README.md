@@ -7,14 +7,16 @@ it needs.
 
 ## Sets
 
-| Set | Nodes | Status | ThingStudio |
+| Set | Nodes | Status | Needs |
 |---|---|---|---|
-| [Home Assistant](home-assistant/) | `ha device`, `ha sensor`, `ha binary sensor`, `ha switch`, `ha number`, `ha select`, `ha button` | frozen: built into ThingStudio since v0.16.0, so [use the built-in nodes](https://docs.thingstudio.net/home-assistant/) | v0.14.0 up to, not including, v0.16.0 |
-| [Wake on LAN](wake-on-lan/) | `wol` | work in progress | v0.14.0 or newer |
-| [ESP32-CAM](esp32-cam/) | `camera snapshot` | tested on hardware; needs third-party camera firmware | v0.17.0 or later |
-| [VL53L0X](vl53l0x/) | `vl53l0x` | work in progress: run on the kitchen-sink board, full hardware pass still to do | v0.17.3 or later |
+| [Home Assistant](home-assistant/) | `ha device`, `ha sensor`, `ha binary sensor`, `ha switch`, `ha number`, `ha select`, `ha button` | frozen: built into ThingStudio since v0.16.0, so [use the built-in nodes](https://docs.thingstudio.net/home-assistant/) | ThingStudio App v0.14.0 up to, not including, v0.16.0 |
+| [Wake on LAN](wake-on-lan/) | `wol` | work in progress | `node-descriptor` 2.0, `runtime-api` 1.0 and more: see the set |
+| [ESP32-CAM](esp32-cam/) | `camera snapshot` | tested on hardware; needs third-party camera firmware | `node-descriptor` 2.0, `runtime-api` 1.0 and more: see the set; the built-in ESP32-CAM board (v0.17.0 or later) |
+| [VL53L0X](vl53l0x/) | `vl53l0x` | work in progress: run on the kitchen-sink board, full hardware pass still to do | `node-descriptor` 2.0, `runtime-api` 1.0 and more: see the set |
 
-Custom nodes need the ThingStudio App; ThingStudio Web has none.
+A set depends on the spec versions it needs, listed in its README and `package.json`, not on a ThingStudio release
+([*Publishing add-ons*, "`requires`"](https://docs.thingstudio.net/publishing-add-ons/#requires)). Custom nodes need
+the ThingStudio App; ThingStudio Web has none.
 
 ## Writing your own nodes
 

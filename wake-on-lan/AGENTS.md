@@ -4,7 +4,7 @@ Read the root `AGENTS.md` first: its rules hold here. This file adds only what i
 
 ## Status
 
-Compile-checked and vector-tested; the board pass is still to do. Pinned to ThingStudio v0.14.0 (416f886f) and
+Compile-checked and vector-tested; the board pass is still to do. Pinned to ThingStudio `main` @ d8b08089 (2026-12-18) and
 MicroPython v1.29.0 (0fd6c573). Latest briefing: `docs/working-notes/continuation-briefing.md`.
 
 ## Commands

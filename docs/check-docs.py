@@ -6,7 +6,8 @@
 # A set is a top-level folder <set>/ holding a bundle <set>/<set>/ with at least one *.node.json. For each set it
 # checks the layout of its docs (its AGENTS.md included), that test/compile_test.py names every example flow, the
 # descriptors' description and help text, that the user docs name every node,
-# and that the bundle's docs don't link out of the bundle. It also checks that the root README indexes every set, and
+# that the bundle's docs don't link out of the bundle, and that a set with a package.json names every spec in its
+# requires, with its version, in the set README and the bundle README. It also checks that the root README indexes every set, and
 # that llms.txt and each bundle README's node reference are current (docs/make-llms-txt.py and
 # docs/make-flow-blocks.py, --check).
 #
@@ -70,6 +71,15 @@ def check_set(s, problems):
                             % (s, os.path.basename(ex)))
     if os.path.exists(os.path.join(s, 'docs', 'working-notes', 'SPEC.md')):
         problems.append('%s: SPEC.md belongs in docs/, not docs/working-notes/' % s)
+
+    pkg_path = os.path.join(s, 'package.json')
+    if os.path.exists(pkg_path):
+        requires = json.load(open(pkg_path, encoding='utf-8')).get('requires', {})
+        for doc in (os.path.join(s, 'README.md'), os.path.join(bundle, 'README.md')):
+            text = open(doc, encoding='utf-8').read() if os.path.exists(doc) else ''
+            for name, version in sorted(requires.items()):
+                if '`%s` %s' % (name, version) not in text:
+                    problems.append('%s: doesn\'t name `%s` %s from package.json\'s requires' % (doc, name, version))
 
     docs = bundle_docs(s)
     text = ''.join(open(p, encoding='utf-8').read() for p in docs)

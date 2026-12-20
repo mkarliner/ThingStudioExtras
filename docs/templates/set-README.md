@@ -2,7 +2,7 @@
 
 <!-- Two or three sentences: what the nodes do, for whom. -->
 
-**Status:** <!-- work in progress / tested on hardware / stable --> · **ThingStudio:** <!-- branch @ short commit (date), or a release --> · **Nodes:** <!-- list -->
+**Status:** <!-- work in progress / tested on hardware / stable --> · **Needs:** <!-- the specs in package.json's requires, then "tested with ThingStudio <branch> @ <short commit> (date)"; a built-in board or node the set needs, with the release that first has it --> · **Nodes:** <!-- list -->
 
 | Doc | For |
 |---|---|

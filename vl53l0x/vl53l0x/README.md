@@ -6,7 +6,9 @@ fixed interval. Use it to see that something is there, how far away it is, or wh
 
 ## What you need
 
-- **ThingStudio v0.17.3 or later**, the ThingStudio App: custom nodes aren't in ThingStudio Web.
+- **The ThingStudio App, with these specs:** `node-descriptor` 2.0, `runtime-api` 1.0, `node-compile-context` 1.0, `library-format` 1.0, `flow-file` 1.0. The set depends on these, not on a ThingStudio release
+  ([*Publishing add-ons*, "`requires`"](https://docs.thingstudio.net/publishing-add-ons/#requires)); it is tested with ThingStudio `main` @ d8b08089 (2026-12-18). `thingstudio-compile --spec-versions` prints the
+  specs a ThingStudio build has ([*Check a flow without the editor*](https://docs.thingstudio.net/check-a-flow/), "Options"). ThingStudio Web has no custom nodes.
 - **Any board with an I2C bus.** Tested with the compile checks on the kitchen-sink board (ESP32-C3) and the Pico.
 - **A VL53L0X on a breakout board.** The VL53L0X itself is a chip about 4 mm long, too small to wire by hand, so it
   is sold soldered to a small board with pins, called a *breakout*. The common ones:

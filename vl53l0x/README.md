@@ -5,7 +5,7 @@ at a fixed interval. It's the worked example of a node built on a driver ported 
 (Pololu's Arduino library): made non-blocking, and checked against the original off the board.
 
 **Status:** work in progress: compile- and simulator-tested, and run with a sensor on the kitchen-sink board
-(ESP32-C3); the full hardware pass is still to do · **ThingStudio:** v0.17.3 (a09d3432, 2026-12-11) · **Nodes:** `vl53l0x`
+(ESP32-C3); the full hardware pass is still to do · **Needs:** `node-descriptor` 2.0, `runtime-api` 1.0, `node-compile-context` 1.0, `library-format` 1.0, `flow-file` 1.0; tested with ThingStudio `main` @ d8b08089 (2026-12-18) · **Nodes:** `vl53l0x`
 
 | Doc | For |
 |---|---|

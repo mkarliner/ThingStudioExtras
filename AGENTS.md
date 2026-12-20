@@ -76,7 +76,26 @@ working notes of the set you're working on, not the others.
 Repo-wide: `README.md` (what Extras is, and the index of sets), `AGENTS.md`, `CLAUDE.md`, `THIRD-PARTY.md` (the
 third-party ledger), `docs/core-requests/` (requests from any set), `docs/templates/` (skeletons for a set's docs and
 briefings), `docs/working-notes/` (briefs and briefings for repo-wide work), `docs/check-docs.py` (the documentation
-check), and `llms.txt` (the index for language models). `CLAUDE.md` adds rules for one agent's sandbox only.
+check), `tools/package-index.py` (each set's `package.json`, and the add-on zips and `index.json` of the package
+index; see Package index), and `llms.txt` (the index for language models). `CLAUDE.md` adds rules for one agent's sandbox only.
+
+## Package index
+
+Sets are published as ThingStudio add-ons (user guide, *Publishing add-ons*): a zip per set version, `index.json`
+(index id `thingstudio-extras`) and its signature. A set in the index has `<set>/package.json`: `name`, `summary`,
+`docs` and `version` by hand; `requires`, `contains` and `hasCode` computed. A set depends on the specs it carries,
+not on a ThingStudio release (Mike, 2026-12-18): `requires` comes from `--spec-versions` of the set's pinned build.
+
+```
+python3 tools/package-index.py package-json <set> --compile <ts>/editor/dist-cli/thingstudio-compile.mjs [--check]
+python3 tools/package-index.py build --out <dir> --url <template> --compile <set>=<mjs> ... [--previous <index.json>]
+python3 tools/package-index.py check <dir>
+```
+
+- Rerun `package-json` when a set's files or pin change, and raise its `version` when anything in its zip changes.
+- `build` runs from a clean checkout into a folder outside the repo, and never signs. Signing is Mike's, on his
+  machine, after the tests (guide, "Signing"). The zip moves a bundle's `examples/` to the zip's top level; the bundle
+  keeps them, so copying it into `custom-nodes/` still works.
 
 ## We are a ThingStudio user, not a ThingStudio developer (Mike, 2026-11-25)
 
@@ -135,12 +154,12 @@ A set writes for three readers, in three places:
 
 | Reader | Needs | Where |
 |---|---|---|
-| **User:** installs the nodes and uses them | install, minimum ThingStudio, what each node does, a working example, every failure and what to do about it, limits | the bundle: `<set>/<set>/README.md`, plus `<set>/<set>/docs/<node>.md` per node in a bigger set |
+| **User:** installs the nodes and uses them | install, the specs it needs (its `package.json`), what each node does, a working example, every failure and what to do about it, limits | the bundle: `<set>/<set>/README.md`, plus `<set>/<set>/docs/<node>.md` per node in a bigger set |
 | **Author:** building their own nodes, using this set as the example | how the set is built and why: each file's job, the user-guide sections it relies on, design decisions, how it's tested | `<set>/docs/how-it-works.md` |
 | **Maintainer or agent** | the set's commands, tools and hardware; scoping, plan, briefings | `<set>/AGENTS.md`; `<set>/docs/working-notes/`: history, and may be stale |
 
-`<set>/README.md` is the landing page for someone browsing the repo: two or three sentences, status, minimum
-ThingStudio, and links to the three above. The skeletons are in `docs/templates/`; keep their headings so that sets
+`<set>/README.md` is the landing page for someone browsing the repo: two or three sentences, status, the specs
+it needs, and links to the three above. The skeletons are in `docs/templates/`; keep their headings so that sets
 can be compared side by side.
 
 Rules:
@@ -154,7 +173,7 @@ Rules:
   fit in a tooltip.
 - **Cite the user guide by page and section**, as published. `how-it-works.md` explains only what an author with the
   guide could do; anything that needed more is a core request, not an explanation.
-- **Docs change in the same commit as the behaviour,** including the minimum ThingStudio line and the root `README.md`
+- **Docs change in the same commit as the behaviour,** including the "Needs" line and the root `README.md`
   index when a set is added or its status changes.
 - **Two docs are generated from the descriptors; never edit them by hand.** `llms.txt`, by `docs/make-llms-txt.py`,
   with the intent phrases in `docs/node-intents.json`; and the node reference in each bundle README's "For flow

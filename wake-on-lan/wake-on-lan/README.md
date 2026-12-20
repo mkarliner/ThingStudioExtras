@@ -9,8 +9,10 @@ Copy this folder into `~/.thingstudio/custom-nodes/`. The node appears in the pa
 **network**; it needs a board with the `wifi` capability (on other boards the palette grays it out
 and the compile refuses it).
 
-ThingStudio App v0.14.0 or newer — the release in which the user guide documents a custom node's use of the
-flow's WiFi (custom-nodes, "The flow's WiFi: ts_wifi").
+Needs the ThingStudio App with these specs: `node-descriptor` 2.0, `runtime-api` 1.0, `node-compile-context` 1.0, `library-format` 1.0, `flow-file` 1.0. The set depends on these, not
+on a ThingStudio release ([*Publishing add-ons*, "`requires`"](https://docs.thingstudio.net/publishing-add-ons/#requires)); it is tested with ThingStudio `main` @ d8b08089 (2026-12-18), and uses the flow's WiFi
+(user guide, *Writing custom nodes*, "The flow's WiFi: ts_wifi"). `thingstudio-compile --spec-versions` prints the
+specs a ThingStudio build has ([*Check a flow without the editor*](https://docs.thingstudio.net/check-a-flow/), "Options"). ThingStudio Web has no custom nodes.
 
 ## Use
 

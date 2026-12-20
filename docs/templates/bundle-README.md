@@ -8,8 +8,9 @@ and section, and to upstream docs. -->
 
 ## What you need
 
-<!-- The minimum ThingStudio build (and how to get it if it isn't released), the board capabilities, anything
-outside ThingStudio. -->
+<!-- The ThingStudio App with the specs in package.json's requires, the build it is tested with, and how
+to see a build's specs (thingstudio-compile --spec-versions); a built-in board or node it needs, with the release
+that first has it; the board capabilities; anything outside ThingStudio. -->
 
 ## Install
 
