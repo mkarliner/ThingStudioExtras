@@ -1,0 +1,85 @@
+{
+  "formatVersion": "1.0",
+  "id": "thingstudio-extras",
+  "name": "ThingStudio Extras",
+  "serial": 0,
+  "packages": [
+    {
+      "id": "esp32-cam",
+      "name": "ESP32-CAM camera snapshot",
+      "summary": "A node that takes a JPEG picture with the AI Thinker ESP32-CAM's camera for each message, so a flow can serve or send it. Needs third-party camera firmware.",
+      "docs": "https://github.com/mkarliner/ThingStudioExtras/tree/main/esp32-cam",
+      "versions": [
+        {
+          "version": "1.0.0",
+          "requires": {
+            "flow-file": "1.0",
+            "node-compile-context": "1.0",
+            "node-descriptor": "2.0",
+            "runtime-api": "1.0"
+          },
+          "contains": [
+            "custom-nodes",
+            "examples"
+          ],
+          "hasCode": true,
+          "url": "https://mkarliner.github.io/ThingStudioExtras/esp32-cam-1.0.0.zip",
+          "sha256": "b00eea4743b872b16fd41e0bb1779de3ba502f6d3c2b22f3f5b74a15a32e2d7f",
+          "size": 14681
+        }
+      ]
+    },
+    {
+      "id": "vl53l0x",
+      "name": "VL53L0X distance sensor",
+      "summary": "A node that reads distance in millimetres from a VL53L0X time-of-flight sensor over I2C.",
+      "docs": "https://github.com/mkarliner/ThingStudioExtras/tree/main/vl53l0x",
+      "versions": [
+        {
+          "version": "0.1.0",
+          "requires": {
+            "flow-file": "1.0",
+            "library-format": "1.0",
+            "node-compile-context": "1.0",
+            "node-descriptor": "2.0",
+            "runtime-api": "1.0"
+          },
+          "contains": [
+            "custom-nodes",
+            "examples"
+          ],
+          "hasCode": true,
+          "url": "https://mkarliner.github.io/ThingStudioExtras/vl53l0x-0.1.0.zip",
+          "sha256": "a9bc65786d11b2d752fa58ffa46f958cb3e85e7a354d1da61f64a1c855a5e1e4",
+          "size": 20874
+        }
+      ]
+    },
+    {
+      "id": "wake-on-lan",
+      "name": "Wake-on-LAN",
+      "summary": "A node that sends a Wake-on-LAN magic packet to wake a computer on the board's network.",
+      "docs": "https://github.com/mkarliner/ThingStudioExtras/tree/main/wake-on-lan",
+      "versions": [
+        {
+          "version": "0.1.0",
+          "requires": {
+            "flow-file": "1.0",
+            "library-format": "1.0",
+            "node-compile-context": "1.0",
+            "node-descriptor": "2.0",
+            "runtime-api": "1.0"
+          },
+          "contains": [
+            "custom-nodes",
+            "examples"
+          ],
+          "hasCode": true,
+          "url": "https://mkarliner.github.io/ThingStudioExtras/wake-on-lan-0.1.0.zip",
+          "sha256": "74c6eb521b5832dd31cceda5fe80a02c3731f3b1f7533ca51df48fd32c98a5e8",
+          "size": 11585
+        }
+      ]
+    }
+  ]
+}
