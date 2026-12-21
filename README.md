@@ -38,6 +38,12 @@ Every set is laid out the same way:
   test/  tools/          development only
 ```
 
+## Licence
+
+[Apache License 2.0](LICENSE), copyright 2026 Mike Karliner, for everything here except the third-party code that
+[`THIRD-PARTY.md`](THIRD-PARTY.md) lists under its own licence (so far vl53l0x's port of Pololu's library: MIT, with
+parts BSD 3-clause). Each add-on zip carries `LICENSE`.
+
 ## Working on this repo
 
 `AGENTS.md` has the rules: the layout, documentation (`docs/templates/`, checked by `python3 docs/check-docs.py`),

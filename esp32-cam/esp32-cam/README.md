@@ -173,3 +173,7 @@ node, and an `http response` node. Every example compiles clean in this set's te
 - **The board itself is temperamental.** It draws close to what a USB port can supply, and often needs a power cycle
   (unplug and replug, not just **RST**) before it starts cleanly. A 5 V supply that can give at least 500 mA helps.
   That's the board, not the node: see the FAQ entry above.
+
+## Licence
+
+[Apache License 2.0](https://github.com/mkarliner/ThingStudioExtras/blob/main/LICENSE), copyright 2026 Mike Karliner. The add-on zip carries it as `LICENSE`.

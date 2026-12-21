@@ -73,7 +73,7 @@ working notes of the set you're working on, not the others.
   tools/  hooks/  test/  development-only, never copied
 ```
 
-Repo-wide: `README.md` (what Extras is, and the index of sets), `AGENTS.md`, `CLAUDE.md`, `THIRD-PARTY.md` (the
+Repo-wide: `README.md` (what Extras is, and the index of sets), `LICENSE` (Apache 2.0), `AGENTS.md`, `CLAUDE.md`, `THIRD-PARTY.md` (the
 third-party ledger), `docs/core-requests/` (requests from any set), `docs/templates/` (skeletons for a set's docs and
 briefings), `docs/working-notes/` (briefs and briefings for repo-wide work), `docs/check-docs.py` (the documentation
 check), `tools/package-index.py` (each set's `package.json`, and the add-on zips and `index.json` of the package
@@ -93,6 +93,10 @@ python3 tools/package-index.py check <dir>
 ```
 
 - Rerun `package-json` when a set's files or pin change, and raise its `version` when anything in its zip changes.
+- Hosting (Mike, 2026-12-21): each zip is a GitHub release asset, one tag per set version (`<id>-<version>`, so
+  `--url https://github.com/mkarliner/ThingStudioExtras/releases/download/{id}-{version}/{id}-{version}.zip`);
+  `index.json` and `index.json.sig` are on GitHub Pages. Never delete a published release: older index entries
+  point at it.
 - `build` runs from a clean checkout into a folder outside the repo, and never signs. Signing is Mike's, on his
   machine, after the tests (guide, "Signing"). The zip moves a bundle's `examples/` to the zip's top level; the bundle
   keeps them, so copying it into `custom-nodes/` still works.

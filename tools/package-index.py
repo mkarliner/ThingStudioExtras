@@ -17,7 +17,7 @@
 # missing or malformed. It also checks that --compile is the set's pinned build.
 #
 # The zip (see zip_entries): <id>/package.json, the bundle under <id>/custom-nodes/<set>/ without its examples/, and
-# the bundle's examples/*.flow.json under <id>/examples/. The bundles keep their examples/ so that copying a bundle
+# the bundle's examples/*.flow.json under <id>/examples/, and the repository's LICENSE as <id>/LICENSE. The bundles keep their examples/ so that copying a bundle
 # into ~/.thingstudio/custom-nodes/ still works; the zip moves them, as the guide's layout has them at the top.
 # Files come from git: tracked, plus untracked files git doesn't ignore; never .DS_Store, __pycache__/ or *.pyc.
 #
@@ -91,7 +91,9 @@ def git_files(rel_dir):
 def zip_entries(set_name):
     """[(name in the zip, path from the repository root)], package.json first."""
     bundle = f'{set_name}/{set_name}/'
-    entries = [(f'{set_name}/package.json', f'{set_name}/package.json')]
+    if not os.path.isfile(os.path.join(ROOT, 'LICENSE')):
+        fail('no LICENSE at the repository root')
+    entries = [(f'{set_name}/package.json', f'{set_name}/package.json'), (f'{set_name}/LICENSE', 'LICENSE')]
     for p in git_files(bundle):
         rel = p[len(bundle):]
         if rel.startswith('examples/'):

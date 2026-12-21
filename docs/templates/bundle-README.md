@@ -56,3 +56,8 @@ payload shape, a node needed once per flow, a config the node needs, a board it 
 ## Limits
 
 <!-- What it doesn't do, and limits a user would hit. -->
+
+## Licence
+
+<!-- [Apache License 2.0](https://github.com/mkarliner/ThingStudioExtras/blob/main/LICENSE), copyright Mike Karliner, carried in the add-on zip as LICENSE;
+and any third-party code in the bundle with its own licence file. -->

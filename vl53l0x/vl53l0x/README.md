@@ -166,4 +166,5 @@ and an I2C bus config. Every example compiles clean in this set's tests.
 
 `lib/vl53l0x.py` is ported from Pololu's [vl53l0x-arduino](https://github.com/pololu/vl53l0x-arduino) 1.3.1 (MIT),
 which is itself based on ST's VL53L0X API (BSD 3-clause). Both licences are in `LICENSE-vl53l0x-arduino.txt` in this
-folder. The rest of the set is ThingStudioExtras' own.
+folder. The rest of the set is ThingStudioExtras' own: [Apache License 2.0](https://github.com/mkarliner/ThingStudioExtras/blob/main/LICENSE), copyright 2026 Mike
+Karliner. The add-on zip carries it as `LICENSE`.

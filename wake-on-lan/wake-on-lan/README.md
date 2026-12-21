@@ -85,3 +85,7 @@ payload, and the `wol` node. Every example compiles clean in this set's tests.
 - The flow needs a WiFi config (`thingstudio/config/wifi`) in `configs`, and the node's `wifi` property set to its
   `id`. Without it the compile fails: `needs the flow's WiFi -- set "WiFi" in its properties`.
 - The board must have WiFi: on a Raspberry Pi Pico (RP2040), for example, the compile refuses the node.
+
+## Licence
+
+[Apache License 2.0](https://github.com/mkarliner/ThingStudioExtras/blob/main/LICENSE), copyright 2026 Mike Karliner. The add-on zip carries it as `LICENSE`.
