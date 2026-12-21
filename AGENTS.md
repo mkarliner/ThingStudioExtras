@@ -93,10 +93,9 @@ python3 tools/package-index.py check <dir>
 ```
 
 - Rerun `package-json` when a set's files or pin change, and raise its `version` when anything in its zip changes.
-- Hosting (Mike, 2026-12-21): each zip is a GitHub release asset, one tag per set version (`<id>-<version>`, so
-  `--url https://github.com/mkarliner/ThingStudioExtras/releases/download/{id}-{version}/{id}-{version}.zip`);
-  `index.json` and `index.json.sig` are on GitHub Pages. Never delete a published release: older index entries
-  point at it.
+- Hosting (Mike, 2026-12-21): the zips, `index.json` and `index.json.sig` are together on GitHub Pages, from the
+  `gh-pages` branch, so `--url https://mkarliner.github.io/ThingStudioExtras/{id}-{version}.zip`. One push publishes
+  them. There are no GitHub releases. Never change or delete a zip the index lists: raise the version instead.
 - `build` runs from a clean checkout into a folder outside the repo, and never signs. Signing is Mike's, on his
   machine, after the tests (guide, "Signing"). The zip moves a bundle's `examples/` to the zip's top level; the bundle
   keeps them, so copying it into `custom-nodes/` still works.

@@ -27,7 +27,7 @@ request (AGENTS.md, Core requests), not a reason to look elsewhere.
 3. **A release script** that, from a clean checkout, builds each set's zip (no `__MACOSX/`, `.DS_Store`,
    `__pycache__/`; check with `unzip -l`), computes `sha256` and `size`, writes `index.json` with the serial raised
    by one, and stops. It never signs: signing is Mike's step, on his machine, after the tests (guide, "Signing").
-   Where the zips are hosted (GitHub release assets, one tag per set version) is Mike's call; ask.
+   The zips are hosted beside the index, on GitHub Pages (Mike, 2026-12-21; `AGENTS.md`, Package index).
 4. **Keys and signing**, Mike: two keys, `main` and `spare`, with the guide's "Signing from source" commands and the
    keys file named after the index id, `thingstudio-extras.json`. The public keys file then goes to ThingStudio as a
    core request, for the App to ship.

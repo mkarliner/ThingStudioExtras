@@ -25,7 +25,7 @@
 # result), for every set with a package.json: checks the package.json as --check does against that set's pinned
 # build (one --compile <set>=<mjs> per set), writes <dir>/<id>-<version>.zip, and writes <dir>/index.json with
 # serial one higher than --previous's (0 without it). --url is where the zip will be served, with {id} and {version},
-# such as https://github.com/mkarliner/ThingStudioExtras/releases/download/{id}-{version}/{id}-{version}.zip.
+# https://mkarliner.github.io/ThingStudioExtras/{id}-{version}.zip (GitHub Pages, beside index.json).
 # Versions already in --previous are kept, newest first; a version listed there with another sha256 is refused (raise
 # the version). The zips are reproducible: fixed times and modes, entries in order. Then it runs check, and stops.
 # It never signs: signing is Mike's step, on his machine ("Signing"). <dir> must be outside the repository.
