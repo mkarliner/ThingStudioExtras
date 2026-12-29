@@ -6,9 +6,11 @@ folder into `~/.thingstudio/custom-nodes/`.
 
 ## Start of a session
 
+`DEVELOPERS.md` says what to read for each task.
+
 1. Read the set's `README.md` and `AGENTS.md`, then its latest briefing in `<set>/docs/working-notes/`: the newest
    `briefing-YYYY-MM-DD.md`, or, before those, the briefing with the latest date in its first line. For work across
-   the repo, the latest briefing in `docs/working-notes/`.
+   the repo, the latest briefing in `working-notes/`.
 2. Look for another session's uncommitted work before you edit: `git status`, `git diff --stat`, and `date` against
    the times in `ls -lt` of the folders you'll touch. Leave that work alone and say so.
 3. Build the set's pinned ThingStudio (and MicroPython, where its tests use it) with its `test/setup.sh`, in a work
@@ -22,7 +24,7 @@ Each step's rule is in the section named.
 2. The set's tests pass, its SPEC vectors included when you touched anything the SPEC defines (Commands, Interface
    specs).
 3. A briefing for the next session, from `docs/templates/briefing.md`, as
-   `<set>/docs/working-notes/briefing-YYYY-MM-DD.md` (or `docs/working-notes/` for repo-wide work). Update today's if
+   `<set>/docs/working-notes/briefing-YYYY-MM-DD.md` (or `working-notes/` for repo-wide work). Update today's if
    it exists; leave older briefings as they are.
 4. The briefing names every toolchain used and everything fetched, with versions, including what failed
    (Third-party code).
@@ -75,7 +77,7 @@ working notes of the set you're working on, not the others.
 
 Repo-wide: `README.md` (what Extras is, and the index of sets), `LICENSE` (Apache 2.0), `AGENTS.md`, `CLAUDE.md`, `THIRD-PARTY.md` (the
 third-party ledger), `docs/core-requests/` (requests from any set), `docs/templates/` (skeletons for a set's docs and
-briefings), `docs/working-notes/` (briefs and briefings for repo-wide work), `docs/check-docs.py` (the documentation
+briefings), `working-notes/` (briefs and briefings for repo-wide work), `docs/check-docs.py` (the documentation
 check), `tools/package-index.py` (each set's `package.json`, and the add-on zips and `index.json` of the package
 index; see Package index), and `llms.txt` (the index for language models). `CLAUDE.md` adds rules for one agent's sandbox only.
 
