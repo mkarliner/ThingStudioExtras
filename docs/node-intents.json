@@ -42,6 +42,11 @@
       "url": "vl53l0x/docs/how-it-works.md"
     },
     {
+      "intent": "Talk to a device on a UART in a binary protocol, both ways",
+      "title": "ld2410c: how it works",
+      "url": "ld2410c/docs/how-it-works.md"
+    },
+    {
       "intent": "Test a node set: compile cases, its library off the board, a board pass; a harness to copy",
       "title": "Testing custom nodes",
       "url": "docs/testing-custom-nodes.md"
@@ -62,6 +67,10 @@
     },
     "vl53l0x/vl53l0x": {
       "intents": ["Measure a distance", "Detect something in front of the board", "Read a VL53L0X time-of-flight sensor"]
+    },
+    "ld2410c/ld2410c": {
+      "intents": ["Detect whether someone is in the room, even sitting still", "Tell moving from still, and how far away", "Read an HLK-LD2410C 24 GHz radar"],
+      "note": "Not for the LD2420, LD2412 or LD2450, which speak other protocols."
     }
   },
   "pointers": {
