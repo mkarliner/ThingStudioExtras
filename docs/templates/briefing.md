@@ -1,7 +1,7 @@
 # <Set or topic>: briefing (YYYY-MM-DD)
 
 <!-- For the next session, human or agent. Save as <set>/docs/working-notes/briefing-YYYY-MM-DD.md, or
-docs/working-notes/ for repo-wide work. Update today's briefing rather than starting a second one; leave older
+working-notes/ for repo-wide work. Update today's briefing rather than starting a second one; leave older
 briefings as they are. Keep every heading; one that doesn't apply says why in a line ("None."). Write what is true
 now: dated history belongs in the older briefings. -->
 

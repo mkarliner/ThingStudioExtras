@@ -47,6 +47,11 @@
       "url": "neo6m/docs/how-it-works.md"
     },
     {
+      "intent": "Talk to a device on a UART in a binary protocol, both ways",
+      "title": "ld2410c: how it works",
+      "url": "ld2410c/docs/how-it-works.md"
+    },
+    {
       "intent": "Test a node set: compile cases, its library off the board, a board pass; a harness to copy",
       "title": "Testing custom nodes",
       "url": "docs/testing-custom-nodes.md"
@@ -71,6 +76,10 @@
     "neo6m/gps_fix": {
       "intents": ["Find where the board is", "Read a u-blox NEO-6M or another NMEA GPS", "Get speed, altitude or UTC time from a GPS"],
       "note": "Wire the built-in uart in node (ThingStudio v0.18.0 or later), set to lines, into it."
+    },
+    "ld2410c/ld2410c": {
+      "intents": ["Detect whether someone is in the room, even sitting still", "Tell moving from still, and how far away", "Read an HLK-LD2410C 24 GHz radar"],
+      "note": "Not for the LD2420, LD2412 or LD2450, which speak other protocols."
     }
   },
   "pointers": {

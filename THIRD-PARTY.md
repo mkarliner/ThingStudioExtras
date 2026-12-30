@@ -13,6 +13,7 @@ licence file, not memory.
 | `neo6m` | None. Board code uses MicroPython and what the ThingStudio user guide documents. |
 | `esp32-cam` | Firmware, not shipped in the bundle: the user flashes [micropython-camera-API](https://github.com/cnadler86/micropython-camera-API) v0.6.2 (tag commit 8df3f70b20e52adad24f3f3de42628366f11cc06), AI_THINKER image, MIT (its LICENSE). The node imports its `camera` module. Image SHA-256 not yet recorded: record it at the first download. |
 | `vl53l0x` | `lib/vl53l0x.py` is ported from [vl53l0x-arduino](https://github.com/pololu/vl53l0x-arduino) 1.3.1 (commit 9f3773cb48d4e4e844d689cfc529a06f96d1d264), MIT (Pololu), with parts derived from ST's VL53L0X API (STSW-IMG005), BSD 3-clause (both in its LICENSE.txt, shipped as `LICENSE-vl53l0x-arduino.txt` in the bundle). No package installed: source carried in the bundle. |
+| `ld2410c` | None. The protocol is written from Hi-Link's manual. Board code uses MicroPython and what the ThingStudio user guide documents. |
 
 ## Tools
 
@@ -35,6 +36,8 @@ licence file, not memory.
 | Pololu vl53l0x-arduino (compiled into `tools/make-reference.sh`'s reference) | 1.3.1 @ 9f3773cb | MIT; ST parts BSD 3-clause | github.com/pololu/vl53l0x-arduino | `vl53l0x/test/POLOLU_VERSION` (full commit) |
 | ThingStudio (`thingstudio-compile`) | v0.18.0 (`main` @ ccd913bd) | Apache-2.0 | github.com/mkarliner/ThingStudio | `neo6m/THINGSTUDIO_VERSION` (full commit) |
 | MicroPython (unix port, also built with 32-bit floats) | v1.29.0 @ 0fd6c573 | MIT | github.com/micropython/micropython | `neo6m/test/MICROPYTHON_VERSION` (full commit) |
+| ThingStudio (`thingstudio-compile`) | v0.18.0 @ ccd913bd | Apache-2.0 | github.com/mkarliner/ThingStudio | `ld2410c/THINGSTUDIO_VERSION` (full commit) |
+| MicroPython (unix port) | v1.29.0 @ 0fd6c573 | MIT | github.com/micropython/micropython | `ld2410c/test/MICROPYTHON_VERSION` (full commit) |
 
 ThingStudio's own build pulls its npm and Python packages from its lockfile and hashed requirements; they're
 ThingStudio's dependencies and are listed in its ledger, not here. `uv` is the device shell's own, not fetched.

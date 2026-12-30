@@ -104,10 +104,10 @@ A board pass shows what neither level above can: the real network, the real hard
 Every set here follows these levels; each set's `AGENTS.md` has its commands, and its `docs/how-it-works.md` its
 "Testing" section.
 
-| Level | `wake-on-lan` | `home-assistant` | `esp32-cam` | `vl53l0x` | `neo6m` |
-|---|---|---|---|---|---|
-| 1. Compile | `test/compile_test.py` | `test/compile_test.py` | `test/compile_test.py` | `test/compile_test.py` | `test/compile_test.py` |
-| 2. Off the board | `test/vectors_test.py` against `docs/vectors/` (SPEC) | `test/vectors_test.py` (SPEC), `test/mqtt_test.py` with `test/doubles/` | none: no library | `test/vectors_test.py` against the original Arduino library (`tools/make-reference.sh`), `test/node_test.py` with doubles | `test/vectors_test.py`, `test/node_test.py` with a double, also with 32-bit floats |
-| 3. On a board | `examples/wol-loopback.flow.json`, `tools/wol-listen.py`, runbook in its briefing | plan task 1.9 in its briefing, `tools/ha-cleanup.py` | the example flow, done 2026-12-06 | runbook in its briefing, not done yet | `examples/gps-selftest.flow.json`, runbook in its briefing, not done yet |
+| Level | `wake-on-lan` | `home-assistant` | `esp32-cam` | `vl53l0x` | `neo6m` | `ld2410c` |
+|---|---|---|---|---|---|---|
+| 1. Compile | `test/compile_test.py` | `test/compile_test.py` | `test/compile_test.py` | `test/compile_test.py` | `test/compile_test.py` | `test/compile_test.py` |
+| 2. Off the board | `test/vectors_test.py` against `docs/vectors/` (SPEC) | `test/vectors_test.py` (SPEC), `test/mqtt_test.py` with `test/doubles/` | none: no library | `test/vectors_test.py` against the original Arduino library (`tools/make-reference.sh`), `test/node_test.py` with doubles | `test/vectors_test.py`, `test/node_test.py` with a double, also with 32-bit floats | `test/vectors_test.py` against `docs/vectors/` (SPEC), `test/node_test.py` with a simulated sensor |
+| 3. On a board | `examples/wol-loopback.flow.json`, `tools/wol-listen.py`, runbook in its briefing | plan task 1.9 in its briefing, `tools/ha-cleanup.py` | the example flow, done 2026-12-06 | runbook in its briefing, not done yet | `examples/gps-selftest.flow.json`, runbook in its briefing, not done yet | `examples/presence-test.flow.json`, runbook in its briefing, not done yet |
 
 `docs/check-docs.py` fails when a set's `test/compile_test.py` doesn't name every one of its example flows.

@@ -6,9 +6,11 @@ folder into `~/.thingstudio/custom-nodes/`.
 
 ## Start of a session
 
+`DEVELOPERS.md` says what to read for each task.
+
 1. Read the set's `README.md` and `AGENTS.md`, then its latest briefing in `<set>/docs/working-notes/`: the newest
    `briefing-YYYY-MM-DD.md`, or, before those, the briefing with the latest date in its first line. For work across
-   the repo, the latest briefing in `docs/working-notes/`.
+   the repo, the latest briefing in `working-notes/`.
 2. Look for another session's uncommitted work before you edit: `git status`, `git diff --stat`, and `date` against
    the times in `ls -lt` of the folders you'll touch. Leave that work alone and say so.
 3. Build the set's pinned ThingStudio (and MicroPython, where its tests use it) with its `test/setup.sh`, in a work
@@ -22,7 +24,7 @@ Each step's rule is in the section named.
 2. The set's tests pass, its SPEC vectors included when you touched anything the SPEC defines (Commands, Interface
    specs).
 3. A briefing for the next session, from `docs/templates/briefing.md`, as
-   `<set>/docs/working-notes/briefing-YYYY-MM-DD.md` (or `docs/working-notes/` for repo-wide work). Update today's if
+   `<set>/docs/working-notes/briefing-YYYY-MM-DD.md` (or `working-notes/` for repo-wide work). Update today's if
    it exists; leave older briefings as they are.
 4. The briefing names every toolchain used and everything fetched, with versions, including what failed
    (Third-party code).
@@ -75,7 +77,7 @@ working notes of the set you're working on, not the others.
 
 Repo-wide: `README.md` (what Extras is, and the index of sets), `LICENSE` (Apache 2.0), `AGENTS.md`, `CLAUDE.md`, `THIRD-PARTY.md` (the
 third-party ledger), `docs/core-requests/` (requests from any set), `docs/templates/` (skeletons for a set's docs and
-briefings), `docs/working-notes/` (briefs and briefings for repo-wide work), `docs/check-docs.py` (the documentation
+briefings), `working-notes/` (briefs and briefings for repo-wide work), `docs/check-docs.py` (the documentation
 check), `tools/package-index.py` (each set's `package.json`, and the add-on zips and `index.json` of the package
 index; see Package index), and `llms.txt` (the index for language models). `CLAUDE.md` adds rules for one agent's sandbox only.
 
@@ -199,6 +201,26 @@ The user guide states the ones a node author meets. These also apply here:
 - **No trivial implementation that won't scale.** Prefer the comprehensive design, or leave the feature out.
 - **The name is ThingStudio** (capital S) in docs and UI text.
 - Don't use the phrase "load bearing".
+
+## Build vs external software
+
+When considering any non-trivial additions to the codebase, do a technology selection exercise.
+This identifies if there is existing software outside our repos that may be used for part or all of the functionality
+or if we should build part or all of the functionality in house.
+Use a reasonable amount of effort, ie the amount of due diligence that a human would do in 10 to 15 minutes using
+Google or other search or tools Mike provides.
+Say what you found, what you recommend and why. Wait for Mike's answer before building.
+
+The factors for selection of external software are:
+- is it actively maintained, or actively used and stable?
+- how easy is it to build ourselves?
+- the license, it should be permissive open source
+- is it proven on real hardware?
+- does it fit: does it do what we need, without blocking calls, on the boards we support?
+- its size: flash and RAM on the board, or what it adds to the editor
+- what else it pulls in (dependencies)
+- how much we'd have to change it. If it's a lot, it's ours to maintain anyway
+- can we trust it? The third-party rules apply
 
 ## Third-party code: pinned, scriptless, gated (Mike, 2026-11-26; aligned with ThingStudio's rules 2026-11-27)
 

@@ -17,6 +17,7 @@ Each line reads: what you want to do -> the node or page that does it: what it i
 - Write a node for one board's hardware that needs firmware beyond stock MicroPython -> [esp32-cam: how it works](https://github.com/mkarliner/ThingStudioExtras/blob/main/esp32-cam/docs/how-it-works.md)
 - Port a driver from Arduino or another platform, and check the port without the hardware -> [vl53l0x: how it works](https://github.com/mkarliner/ThingStudioExtras/blob/main/vl53l0x/docs/how-it-works.md)
 - Make sense of what a serial device sends, on top of the built-in uart in node -> [neo6m: how it works](https://github.com/mkarliner/ThingStudioExtras/blob/main/neo6m/docs/how-it-works.md)
+- Talk to a device on a UART in a binary protocol, both ways -> [ld2410c: how it works](https://github.com/mkarliner/ThingStudioExtras/blob/main/ld2410c/docs/how-it-works.md)
 - Test a node set: compile cases, its library off the board, a board pass; a harness to copy -> [Testing custom nodes](https://github.com/mkarliner/ThingStudioExtras/blob/main/docs/testing-custom-nodes.md)
 - Document a node set the way these are -> [templates](https://github.com/mkarliner/ThingStudioExtras/blob/main/docs/templates/README.md)
 
@@ -27,6 +28,10 @@ Each line reads: what you want to do -> the node or page that does it: what it i
 ## Home Assistant
 
 - Show a board in Home Assistant -> [Home Assistant](https://docs.thingstudio.net/home-assistant/index.md): use ThingStudio's own Home Assistant nodes, listed under Home Assistant in https://docs.thingstudio.net/llms.txt. This set is their earlier custom-node version, frozen: they are built in since v0.16.0.
+
+## LD2410C
+
+- Detect whether someone is in the room, even sitting still; Tell moving from still, and how far away; Read an HLK-LD2410C 24 GHz radar -> [ld2410c](https://github.com/mkarliner/ThingStudioExtras/blob/main/ld2410c/ld2410c/README.md): `ld2410c/ld2410c`. Reports whether someone is there, moving or still, with distances and the energy in each range gate, from an HLK-LD2410C 24 GHz radar on a UART. payload is true when someone is there; the rest are named fields. Not for the LD2420, LD2412 or LD2450, which speak other protocols.
 
 ## NEO-6M GPS
 

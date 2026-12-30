@@ -1,0 +1,34 @@
+{
+  "about": "Frames and what they mean. 'manual' cases are the example bytes of Hi-Link's protocol manual V1.07; the others are made to the same layout.",
+  "command": [
+    {"name": "open (manual)", "word": 255, "value": "0100", "frame": "fdfcfbfa0400ff00010004030201"},
+    {"name": "close (manual)", "word": 254, "value": "", "frame": "fdfcfbfa0200fe0004030201"},
+    {"name": "read settings (manual)", "word": 97, "value": "", "frame": "fdfcfbfa0200610004030201"},
+    {"name": "engineering reports (manual)", "word": 98, "value": "", "frame": "fdfcfbfa0200620004030201"},
+    {"name": "gates 8 and 8, hold 5 s (manual)", "word": 96, "fields": [8, 8, 5], "frame": "fdfcfbfa1400600000000800000001000800000002000500000004030201"},
+    {"name": "gate 3, both 40 (manual)", "word": 100, "fields": [3, 40, 40], "frame": "fdfcfbfa1400640000000300000001002800000002002800000004030201"}
+  ],
+  "report": [
+    {"name": "basic, still (manual)", "frame": "f4f3f2f10d0002aa02510000000 03b00005500f8f7f6f5",
+     "expect": {"state": 2, "movingDistance": 81, "movingEnergy": 0, "stillDistance": 0, "stillEnergy": 59, "distance": 0, "gates": null}},
+    {"name": "engineering, both (manual)", "frame": "f4f3f2f1230001aa031e003c0000390000 0808 3c2205030304030605 000039101306060804 0305 5500f8f7f6f5",
+     "expect": {"state": 3, "movingDistance": 30, "movingEnergy": 60, "stillDistance": 0, "stillEnergy": 57, "distance": 0,
+                "gates": [[60, 34, 5, 3, 3, 4, 3, 6, 5], [0, 0, 57, 16, 19, 6, 6, 8, 4]], "light": 3, "out": false}},
+    {"name": "35 bytes with the furthest gates at 4 and 3: still nine gates of each", "frame": "f4f3f2f1230001aa012c0128000000 2c01 0403 010203040506070809 111213141516171819 8001 5500f8f7f6f5",
+     "expect": {"state": 1, "movingDistance": 300, "movingEnergy": 40, "stillDistance": 0, "stillEnergy": 0, "distance": 300,
+                "gates": [[1, 2, 3, 4, 5, 6, 7, 8, 9], [17, 18, 19, 20, 21, 22, 23, 24, 25]], "light": 128, "out": true}},
+    {"name": "shorter, with as many gates as it says", "frame": "f4f3f2f1180001aa000000000000000000 0403 0102030405 11121314 5500f8f7f6f5",
+     "expect": {"state": 0, "movingDistance": 0, "movingEnergy": 0, "stillDistance": 0, "stillEnergy": 0, "distance": 0,
+                "gates": [[1, 2, 3, 4, 5], [17, 18, 19, 20]], "light": null, "out": null}},
+    {"name": "claims more gates than it holds", "frame": "f4f3f2f1110001aa000000000000000000 0808 0102 5500f8f7f6f5", "expect": null},
+    {"name": "no AA after the type", "frame": "f4f3f2f10d0002ab0251000000003b00005500f8f7f6f5", "expect": null}
+  ],
+  "firmware": [
+    {"name": "V1.02.22062416 (the LD2410 manual's example, same layout)", "answer": "0001 0201 16240622", "expect": "1.02.22062416"}
+  ],
+  "settings": [
+    {"name": "the factory settings", "answer": "aa080808 3232281e140f0f0f0f 000028281e1e141414 0500",
+     "expect": {"movingGate": 8, "stillGate": 8, "holdS": 5, "movingSensitivity": [50, 50, 40, 30, 20, 15, 15, 15, 15],
+                "stillSensitivity": [0, 0, 40, 40, 30, 30, 20, 20, 20]}}
+  ]
+}

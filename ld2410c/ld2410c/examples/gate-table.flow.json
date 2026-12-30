@@ -1,0 +1,73 @@
+{
+  "formatVersion": 1,
+  "flowName": "ld2410c gate table",
+  "notes": "Prints the energy in each gate beside its threshold every 2 seconds, for choosing sensitivities. A star marks a gate over its threshold.",
+  "nodes": [
+    {
+      "id": "note",
+      "type": "thingstudio/comment",
+      "properties": {
+        "text": "HLK-LD2410C: VCC to 5V, GND to GND, the sensor's TX to GPIO 4, its RX to GPIO 5, OUT not connected. Needs the ld2410c custom nodes from ThingStudioExtras. The console shows each gate's energy beside its threshold every 2 s; * is over.",
+        "width": 40,
+        "lines": 6
+      }
+    },
+    {
+      "id": "radar",
+      "type": "ld2410c/ld2410c",
+      "properties": {
+        "uartConfigId": "uart1",
+        "send": "interval",
+        "everyMs": 2000
+      }
+    },
+    {
+      "id": "table",
+      "type": "thingstudio/function",
+      "properties": {
+        "code": "s = msg['sensor']\nlines = ['%s %s cm  light %s  firmware %s' % (msg['state'], msg['distance'], msg['light'], s['firmware'])]\nlines.append('gate  from cm  moving/threshold  still/threshold')\nfor g in range(len(msg['movingGates'])):\n    m, mt = msg['movingGates'][g], s['movingSensitivity'][g]\n    t, tt = msg['stillGates'][g], s['stillSensitivity'][g]\n    lines.append('%4d  %7d  %6d%s /%3d  %9d%s /%3d' % (\n        g, g * s['gateCm'], m, '*' if m > mt else ' ', mt, t, '*' if t > tt else ' ', tt))\nprint('\\n'.join(lines))\nreturn None\n",
+        "outputCount": 1
+      }
+    }
+  ],
+  "edges": [
+    [
+      "radar",
+      0,
+      "table",
+      0
+    ]
+  ],
+  "configs": [
+    {
+      "id": "uart1",
+      "type": "thingstudio/config/uart",
+      "properties": {
+        "bus": 1,
+        "tx": 5,
+        "rx": 4,
+        "baudrate": 256000
+      }
+    }
+  ],
+  "layout": {
+    "note": {
+      "pos": [
+        80,
+        80
+      ]
+    },
+    "radar": {
+      "pos": [
+        80,
+        260
+      ]
+    },
+    "table": {
+      "pos": [
+        300,
+        260
+      ]
+    }
+  }
+}

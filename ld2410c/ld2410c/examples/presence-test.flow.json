@@ -1,0 +1,112 @@
+{
+  "formatVersion": 1,
+  "flowName": "ld2410c presence test",
+  "notes": "Test flow for an HLK-LD2410C radar on the kitchen-sink board. The pixel on GPIO 6 shows what the radar sees: off for nobody, red for moving, green for still, amber for both. The console shows the whole message at each change of state.",
+  "nodes": [
+    {
+      "id": "note",
+      "type": "thingstudio/comment",
+      "properties": {
+        "text": "HLK-LD2410C: VCC to 5V, GND to GND, the sensor's TX to GPIO 4, its RX to GPIO 5, OUT not connected. Needs the ld2410c custom nodes from ThingStudioExtras. Pixel: off nobody, red moving, green still, amber both.",
+        "width": 40,
+        "lines": 6
+      }
+    },
+    {
+      "id": "radar",
+      "type": "ld2410c/ld2410c",
+      "properties": {
+        "uartConfigId": "uart1",
+        "send": "state"
+      }
+    },
+    {
+      "id": "show",
+      "type": "thingstudio/debug",
+      "properties": {
+        "fullMessage": true
+      }
+    },
+    {
+      "id": "colour",
+      "type": "thingstudio/function",
+      "properties": {
+        "code": "msg['payload'] = {'none': 0x000000, 'moving': 0x200000, 'still': 0x002000, 'both': 0x201000}[msg['state']]\nreturn msg\n",
+        "outputCount": 1
+      }
+    },
+    {
+      "id": "pixel",
+      "type": "thingstudio/neopixel",
+      "properties": {
+        "pin": 6,
+        "count": 1,
+        "order": "GRB"
+      }
+    }
+  ],
+  "edges": [
+    [
+      "radar",
+      0,
+      "show",
+      0
+    ],
+    [
+      "radar",
+      0,
+      "colour",
+      0
+    ],
+    [
+      "colour",
+      0,
+      "pixel",
+      0
+    ]
+  ],
+  "configs": [
+    {
+      "id": "uart1",
+      "type": "thingstudio/config/uart",
+      "properties": {
+        "bus": 1,
+        "tx": 5,
+        "rx": 4,
+        "baudrate": 256000
+      }
+    }
+  ],
+  "layout": {
+    "note": {
+      "pos": [
+        80,
+        80
+      ]
+    },
+    "radar": {
+      "pos": [
+        80,
+        260
+      ]
+    },
+    "show": {
+      "pos": [
+        300,
+        260
+      ]
+    },
+    "colour": {
+      "pos": [
+        300,
+        330
+      ]
+    },
+    "pixel": {
+      "pos": [
+        520,
+        330
+      ]
+    }
+  }
+}
