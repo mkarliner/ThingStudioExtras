@@ -1,0 +1,5 @@
+# The ThingStudio build this node set is developed and tested against. Users depend on the specs in package.json, not on this.
+# commit is the full hash: test/setup.sh checks out exactly this and fails on anything else.
+tag: v0.18.0
+branch: main
+commit: ccd913bdc37f3a4966bad87b847ef714517856a4 (2026-12-21)

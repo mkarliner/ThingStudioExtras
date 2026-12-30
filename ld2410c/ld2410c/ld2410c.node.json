@@ -1,0 +1,157 @@
+{
+  "type": "ld2410c/ld2410c",
+  "kind": "source",
+  "eventSource": true,
+  "label": "ld2410c",
+  "group": "hardware",
+  "color": "#3f7fbf",
+  "bgcolor": "#16324d",
+  "icon": "))",
+  "description": "Reports whether someone is there, moving or still, with distances and the energy in each range gate, from an HLK-LD2410C 24 GHz radar on a UART. payload is true when someone is there; the rest are named fields. See the bundle README.",
+  "ports": {
+    "outputs": [
+      {
+        "name": "msg",
+        "type": "bool"
+      }
+    ]
+  },
+  "properties": [
+    {
+      "name": "uartConfigId",
+      "label": "UART",
+      "kind": "configRef",
+      "configType": "thingstudio/config/uart",
+      "default": ""
+    },
+    {
+      "name": "send",
+      "label": "send",
+      "kind": "select",
+      "default": "presence",
+      "options": [
+        {
+          "value": "presence",
+          "label": "when someone arrives or leaves"
+        },
+        {
+          "value": "state",
+          "label": "when the state changes (none, moving, still, both)"
+        },
+        {
+          "value": "interval",
+          "label": "the latest reading, at an interval"
+        },
+        {
+          "value": "all",
+          "label": "every report (about 10 a second)"
+        }
+      ],
+      "help": "When to send a message. Each message carries the whole reading, whatever made it go. One is always sent when the flow starts."
+    },
+    {
+      "name": "everyMs",
+      "label": "every (ms)",
+      "kind": "number",
+      "default": 1000,
+      "min": 100,
+      "max": 3600000,
+      "step": 1,
+      "help": "How often to send the latest reading, 100 ms or more. The sensor reports about ten times a second.",
+      "visibleWhen": {
+        "field": "send",
+        "equals": "interval"
+      }
+    },
+    {
+      "name": "settings",
+      "label": "sensor settings",
+      "kind": "select",
+      "default": "keep",
+      "options": [
+        {
+          "value": "keep",
+          "label": "leave them as they are"
+        },
+        {
+          "value": "set",
+          "label": "set them here"
+        }
+      ],
+      "help": "The sensor keeps its own settings, even without power. Leave them, or give it the ones below when the flow starts. Only settings that differ are written."
+    },
+    {
+      "name": "movingGate",
+      "label": "furthest moving gate",
+      "kind": "number",
+      "default": 8,
+      "min": 2,
+      "max": 8,
+      "step": 1,
+      "help": "Ignore movement beyond this gate, 2 to 8. A gate is 75 cm of range (20 cm if the sensor has been set to that), so gate 4 ends at about 3.75 m.",
+      "visibleWhen": {
+        "field": "settings",
+        "equals": "set"
+      }
+    },
+    {
+      "name": "stillGate",
+      "label": "furthest still gate",
+      "kind": "number",
+      "default": 8,
+      "min": 2,
+      "max": 8,
+      "step": 1,
+      "help": "Ignore someone sitting still beyond this gate, 2 to 8.",
+      "visibleWhen": {
+        "field": "settings",
+        "equals": "set"
+      }
+    },
+    {
+      "name": "holdS",
+      "label": "hold time (s)",
+      "kind": "number",
+      "default": 5,
+      "min": 0,
+      "max": 65535,
+      "step": 1,
+      "help": "How long the sensor goes on reporting presence after it last saw someone.",
+      "visibleWhen": {
+        "field": "settings",
+        "equals": "set"
+      }
+    },
+    {
+      "name": "movingSensitivity",
+      "label": "moving sensitivity, gates 0-8",
+      "kind": "text",
+      "default": "",
+      "placeholder": "50, 50, 40, 30, 20, 15, 15, 15, 15",
+      "help": "Nine thresholds from 0 to 100, with commas. A gate counts as movement when its energy is above its threshold, so lower is more sensitive and 100 turns the gate off. Blank leaves them as they are. The factory's are shown.",
+      "visibleWhen": {
+        "field": "settings",
+        "equals": "set"
+      }
+    },
+    {
+      "name": "stillSensitivity",
+      "label": "still sensitivity, gates 2-8",
+      "kind": "text",
+      "default": "",
+      "placeholder": "40, 40, 30, 30, 20, 20, 20",
+      "help": "Seven thresholds from 0 to 100, with commas, for someone sitting still. The sensor doesn't let gates 0 and 1 be set. Blank leaves them as they are. The factory's are shown.",
+      "visibleWhen": {
+        "field": "settings",
+        "equals": "set"
+      }
+    },
+    {
+      "name": "nodeId",
+      "label": "node id",
+      "kind": "nodeId",
+      "default": "",
+      "help": "Filled in by ThingStudio: the node reports its status dot under this id."
+    }
+  ]
+}
