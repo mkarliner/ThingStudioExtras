@@ -1,0 +1,28 @@
+{
+  "type": "neo6m/gps_fix",
+  "kind": "transform",
+  "label": "gps fix",
+  "group": "hardware",
+  "color": "#3f7fbf",
+  "bgcolor": "#16304a",
+  "icon": "⌖",
+  "description": "Turns the lines a GPS receiver sends (a u-blox NEO-6M, or any NMEA receiver) into positions. Wire a uart in node, set to one message per line, into it. Output 1 is one message per fix; output 2 is true when the fix is gained and false when it's lost. See the bundle README.",
+  "ports": {
+    "inputs": [
+      { "name": "line", "type": "any" }
+    ],
+    "outputs": [
+      { "name": "fix", "type": "any" },
+      { "name": "has_fix", "type": "bool" }
+    ]
+  },
+  "properties": [
+    {
+      "name": "nodeId",
+      "label": "node id",
+      "kind": "nodeId",
+      "default": "",
+      "help": "Filled in by ThingStudio: the node reports its status dot under this id."
+    }
+  ]
+}

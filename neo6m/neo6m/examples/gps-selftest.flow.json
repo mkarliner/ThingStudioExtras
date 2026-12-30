@@ -1,0 +1,134 @@
+{
+  "formatVersion": 1,
+  "flowName": "gps self-test",
+  "nodes": [
+    {
+      "id": "note",
+      "type": "thingstudio/comment",
+      "properties": {
+        "text": "No GPS needed. Made-up NMEA lines go through gps fix, and the console shows PASS with a position twice every 3 seconds, after one false and one true.",
+        "width": 44,
+        "lines": 5
+      }
+    },
+    {
+      "id": "tick",
+      "type": "thingstudio/timer",
+      "properties": {
+        "intervalMs": 500
+      }
+    },
+    {
+      "id": "lines",
+      "type": "thingstudio/function",
+      "properties": {
+        "code": "lines = [\n    '$GPRMC,,V,,,,,,,,,,N*53',\n    '$GPGGA,,,,,,0,00,99.99,,,,,,*48',\n    '$GPRMC,111500.00,A,5128.61400,N,00000.03000,W,0.540,,221226,,,A*6E',\n    '$GPGGA,111500.00,5128.61400,N,00000.03000,W,1,08,1.01,46.5,M,45.4,M,,*7E',\n    '$GPRMC,111501.00,A,5128.61400,N,00000.03000,W,0.540,,221226,,,A*6F',\n    '$GPGGA,111501.00,5128.61400,N,00000.03000,W,1,08,1.01,46.5,M,45.4,M,,*7F',\n]\nmsg['payload'] = lines[(msg['payload'] - 1) % len(lines)]\nreturn msg",
+        "outputCount": 1
+      }
+    },
+    {
+      "id": "fix",
+      "type": "neo6m/gps_fix",
+      "properties": {}
+    },
+    {
+      "id": "check",
+      "type": "thingstudio/function",
+      "properties": {
+        "code": "p = msg['payload']\nok = (abs(p['lat'] - 51.4769) < 0.00002 and abs(p['lon'] + 0.0005) < 0.00002\n      and msg['satellites'] == 8 and msg['time'].startswith('2026-12-22T11:15:0'))\nmsg['payload'] = ('PASS' if ok else 'FAIL') + ' %.5f %.5f %s' % (p['lat'], p['lon'], msg['time'])\nreturn msg",
+        "outputCount": 1
+      }
+    },
+    {
+      "id": "result",
+      "type": "thingstudio/debug",
+      "properties": {
+        "fullMessage": false
+      }
+    },
+    {
+      "id": "hasfix",
+      "type": "thingstudio/debug",
+      "properties": {
+        "fullMessage": false
+      }
+    }
+  ],
+  "edges": [
+    [
+      "tick",
+      0,
+      "lines",
+      0
+    ],
+    [
+      "lines",
+      0,
+      "fix",
+      0
+    ],
+    [
+      "fix",
+      0,
+      "check",
+      0
+    ],
+    [
+      "check",
+      0,
+      "result",
+      0
+    ],
+    [
+      "fix",
+      1,
+      "hasfix",
+      0
+    ]
+  ],
+  "configs": [],
+  "layout": {
+    "note": {
+      "pos": [
+        0,
+        0
+      ]
+    },
+    "tick": {
+      "pos": [
+        0,
+        160
+      ]
+    },
+    "lines": {
+      "pos": [
+        220,
+        160
+      ]
+    },
+    "fix": {
+      "pos": [
+        440,
+        160
+      ]
+    },
+    "check": {
+      "pos": [
+        660,
+        130
+      ]
+    },
+    "result": {
+      "pos": [
+        880,
+        130
+      ]
+    },
+    "hasfix": {
+      "pos": [
+        660,
+        220
+      ]
+    }
+  }
+}

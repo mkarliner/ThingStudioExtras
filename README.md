@@ -13,6 +13,7 @@ it needs.
 | [Wake on LAN](wake-on-lan/) | `wol` | work in progress | `node-descriptor` 2.0, `runtime-api` 1.0 and more: see the set |
 | [ESP32-CAM](esp32-cam/) | `camera snapshot` | tested on hardware; needs third-party camera firmware | `node-descriptor` 2.0, `runtime-api` 1.0 and more: see the set; the built-in ESP32-CAM board (v0.17.0 or later) |
 | [VL53L0X](vl53l0x/) | `vl53l0x` | work in progress: run on the kitchen-sink board, full hardware pass still to do | `node-descriptor` 2.0, `runtime-api` 1.0 and more: see the set |
+| [NEO-6M GPS](neo6m/) | `gps fix` | work in progress: tested off the board, not yet run with a GPS | `node-descriptor` 2.1, `runtime-api` 1.0 and more: see the set; the built-in `uart in` node (v0.18.0 or later) |
 
 A set depends on the spec versions it needs, listed in its README and `package.json`, not on a ThingStudio release
 ([*Publishing add-ons*, "`requires`"](https://docs.thingstudio.net/publishing-add-ons/#requires)). Custom nodes need

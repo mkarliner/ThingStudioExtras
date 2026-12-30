@@ -1,0 +1,1732 @@
+{
+ "about": "Lines fed to a new FixReader in order, with what each gives, and the problem left at the end. \"spec\" holds the two example sentences in the u-blox 6 protocol specification (GPS.G6-SW-12013): their checksums must pass. The other sentences are made up in the same layout. Numbers match to 0.00002, or one part in a million if that is more.",
+ "spec": [
+  {
+   "line": "$GPGGA,092725.00,4717.11399,N,00833.91590,E,1,08,1.01,499.6,M,48.0,M,,*5B",
+   "degrees": [
+    47.2852332,
+    8.565265
+   ],
+   "at": 2
+  },
+  {
+   "line": "$GPRMC,083559.00,A,4717.11437,N,00833.91522,E,0.004,77.52,091202,,,A*57",
+   "degrees": [
+    47.2852395,
+    8.5652537
+   ],
+   "at": 3
+  }
+ ],
+ "cases": [
+  {
+   "name": "RMC then GGA",
+   "steps": [
+    {
+     "line": "$GPRMC,111500.00,A,5128.61400,N,00000.03000,W,0.540,,221226,,,A*6E",
+     "fix": null,
+     "hasFix": null
+    },
+    {
+     "line": "$GPGGA,111500.00,5128.61400,N,00000.03000,W,1,08,1.01,46.5,M,45.4,M,,*7E",
+     "fix": {
+      "payload": {
+       "lat": 51.4769,
+       "lon": -0.0005
+      },
+      "altitude": 46.5,
+      "speed": 1.00008,
+      "course": null,
+      "satellites": 8,
+      "hdop": 1.01,
+      "quality": 1,
+      "time": "2026-12-22T11:15:00Z"
+     },
+     "hasFix": true
+    }
+   ],
+   "problem": null
+  },
+  {
+   "name": "GGA then RMC",
+   "steps": [
+    {
+     "line": "$GPGGA,111500.00,5128.61400,N,00000.03000,W,1,08,1.01,46.5,M,45.4,M,,*7E",
+     "fix": null,
+     "hasFix": null
+    },
+    {
+     "line": "$GPRMC,111500.00,A,5128.61400,N,00000.03000,W,0.540,,221226,,,A*6E",
+     "fix": {
+      "payload": {
+       "lat": 51.4769,
+       "lon": -0.0005
+      },
+      "altitude": 46.5,
+      "speed": 1.00008,
+      "course": null,
+      "satellites": 8,
+      "hdop": 1.01,
+      "quality": 1,
+      "time": "2026-12-22T11:15:00Z"
+     },
+     "hasFix": true
+    }
+   ],
+   "problem": null
+  },
+  {
+   "name": "other sentences between are passed over",
+   "steps": [
+    {
+     "line": "$GPRMC,111500.00,A,5128.61400,N,00000.03000,W,0.540,,221226,,,A*6E",
+     "fix": null,
+     "hasFix": null
+    },
+    {
+     "line": "$GPVTG,,T,,M,0.540,N,1.000,K,A*23",
+     "fix": null,
+     "hasFix": null
+    },
+    {
+     "line": "$GPGGA,111500.00,5128.61400,N,00000.03000,W,1,08,1.01,46.5,M,45.4,M,,*7E",
+     "fix": {
+      "payload": {
+       "lat": 51.4769,
+       "lon": -0.0005
+      },
+      "altitude": 46.5,
+      "speed": 1.00008,
+      "course": null,
+      "satellites": 8,
+      "hdop": 1.01,
+      "quality": 1,
+      "time": "2026-12-22T11:15:00Z"
+     },
+     "hasFix": true
+    },
+    {
+     "line": "$GPTXT,01,01,02,u-blox ag - www.u-blox.com*50",
+     "fix": null,
+     "hasFix": null
+    },
+    {
+     "line": "$PUBX,00,111500.00*35",
+     "fix": null,
+     "hasFix": null
+    }
+   ],
+   "problem": null
+  },
+  {
+   "name": "cold start: no time, no fix, said once",
+   "steps": [
+    {
+     "line": "$GPRMC,,V,,,,,,,,,,N*53",
+     "fix": null,
+     "hasFix": null
+    },
+    {
+     "line": "$GPGGA,,,,,,0,00,99.99,,,,,,*48",
+     "fix": null,
+     "hasFix": false
+    },
+    {
+     "line": "$GPRMC,,V,,,,,,,,,,N*53",
+     "fix": null,
+     "hasFix": null
+    },
+    {
+     "line": "$GPGGA,,,,,,0,00,99.99,,,,,,*48",
+     "fix": null,
+     "hasFix": null
+    }
+   ],
+   "problem": null
+  },
+  {
+   "name": "fix gained, kept, lost",
+   "steps": [
+    {
+     "line": "$GPRMC,,V,,,,,,,,,,N*53",
+     "fix": null,
+     "hasFix": null
+    },
+    {
+     "line": "$GPGGA,,,,,,0,00,99.99,,,,,,*48",
+     "fix": null,
+     "hasFix": false
+    },
+    {
+     "line": "$GPRMC,111500.00,A,5128.61400,N,00000.03000,W,0.540,,221226,,,A*6E",
+     "fix": null,
+     "hasFix": null
+    },
+    {
+     "line": "$GPGGA,111500.00,5128.61400,N,00000.03000,W,1,08,1.01,46.5,M,45.4,M,,*7E",
+     "fix": {
+      "payload": {
+       "lat": 51.4769,
+       "lon": -0.0005
+      },
+      "altitude": 46.5,
+      "speed": 1.00008,
+      "course": null,
+      "satellites": 8,
+      "hdop": 1.01,
+      "quality": 1,
+      "time": "2026-12-22T11:15:00Z"
+     },
+     "hasFix": true
+    },
+    {
+     "line": "$GPRMC,111501.00,A,5128.61400,N,00000.03000,W,0.540,,221226,,,A*6F",
+     "fix": null,
+     "hasFix": null
+    },
+    {
+     "line": "$GPGGA,111501.00,5128.61400,N,00000.03000,W,1,08,1.01,46.5,M,45.4,M,,*7F",
+     "fix": {
+      "payload": {
+       "lat": 51.4769,
+       "lon": -0.0005
+      },
+      "altitude": 46.5,
+      "speed": 1.00008,
+      "course": null,
+      "satellites": 8,
+      "hdop": 1.01,
+      "quality": 1,
+      "time": "2026-12-22T11:15:01Z"
+     },
+     "hasFix": null
+    },
+    {
+     "line": "$GPRMC,111502.00,V,,,,,,,221226,,,N*7C",
+     "fix": null,
+     "hasFix": null
+    },
+    {
+     "line": "$GPGGA,111502.00,,,,,0,03,4.10,,,,,,*56",
+     "fix": null,
+     "hasFix": false
+    }
+   ],
+   "problem": null
+  },
+  {
+   "name": "times differ: not paired",
+   "steps": [
+    {
+     "line": "$GPRMC,111500.00,A,5128.61400,N,00000.03000,W,0.540,,221226,,,A*6E",
+     "fix": null,
+     "hasFix": null
+    },
+    {
+     "line": "$GPGGA,111501.00,5128.61400,N,00000.03000,W,1,08,1.01,46.5,M,45.4,M,,*7F",
+     "fix": null,
+     "hasFix": null
+    },
+    {
+     "line": "$GPRMC,111501.00,A,5128.61400,N,00000.03000,W,0.540,,221226,,,A*6F",
+     "fix": {
+      "payload": {
+       "lat": 51.4769,
+       "lon": -0.0005
+      },
+      "altitude": 46.5,
+      "speed": 1.00008,
+      "course": null,
+      "satellites": 8,
+      "hdop": 1.01,
+      "quality": 1,
+      "time": "2026-12-22T11:15:01Z"
+     },
+     "hasFix": true
+    }
+   ],
+   "problem": null
+  },
+  {
+   "name": "a corrupt sentence loses its epoch only",
+   "steps": [
+    {
+     "line": "$GPRMC,111500.00,A,5128.61400,N,00000.03000,W,0.540,,221226,,,A*6E",
+     "fix": null,
+     "hasFix": null
+    },
+    {
+     "line": "$GPGGA,111500.00,5128.61400,N,00000.03000,W,1,08,1.01,96.5,M,45.4,M,,*7E",
+     "fix": null,
+     "hasFix": null
+    },
+    {
+     "line": "$GPRMC,111501.00,A,5128.61400,N,00000.03000,W,0.540,,221226,,,A*6F",
+     "fix": null,
+     "hasFix": null
+    },
+    {
+     "line": "$GPGGA,111501.00,5128.61400,N,00000.03000,W,1,08,1.01,46.5,M,45.4,M,,*7F",
+     "fix": {
+      "payload": {
+       "lat": 51.4769,
+       "lon": -0.0005
+      },
+      "altitude": 46.5,
+      "speed": 1.00008,
+      "course": null,
+      "satellites": 8,
+      "hdop": 1.01,
+      "quality": 1,
+      "time": "2026-12-22T11:15:01Z"
+     },
+     "hasFix": true
+    }
+   ],
+   "problem": null
+  },
+  {
+   "name": "south and east, moving",
+   "steps": [
+    {
+     "line": "$GPRMC,111500.00,A,3351.41000,S,15112.90000,E,10.000,77.52,221226,,,A*78",
+     "fix": null,
+     "hasFix": null
+    },
+    {
+     "line": "$GPGGA,111500.00,3351.41000,S,15112.90000,E,1,08,1.01,46.5,M,45.4,M,,*71",
+     "fix": {
+      "payload": {
+       "lat": -33.8568333,
+       "lon": 151.215
+      },
+      "altitude": 46.5,
+      "speed": 18.52,
+      "course": 77.52,
+      "satellites": 8,
+      "hdop": 1.01,
+      "quality": 1,
+      "time": "2026-12-22T11:15:00Z"
+     },
+     "hasFix": true
+    }
+   ],
+   "problem": null
+  },
+  {
+   "name": "dead reckoning inside the limits is a fix, quality 6",
+   "steps": [
+    {
+     "line": "$GPRMC,111500.00,A,5128.61400,N,00000.03000,W,0.540,,221226,,,E*6A",
+     "fix": null,
+     "hasFix": null
+    },
+    {
+     "line": "$GPGGA,111500.00,5128.61400,N,00000.03000,W,6,08,1.01,46.5,M,45.4,M,,*79",
+     "fix": {
+      "payload": {
+       "lat": 51.4769,
+       "lon": -0.0005
+      },
+      "altitude": 46.5,
+      "speed": 1.00008,
+      "course": null,
+      "satellites": 8,
+      "hdop": 1.01,
+      "quality": 6,
+      "time": "2026-12-22T11:15:00Z"
+     },
+     "hasFix": true
+    }
+   ],
+   "problem": null
+  },
+  {
+   "name": "dead reckoning outside the limits is not",
+   "steps": [
+    {
+     "line": "$GPRMC,111500.00,V,5128.61400,N,00000.03000,W,0.540,,221226,,,E*7D",
+     "fix": null,
+     "hasFix": null
+    },
+    {
+     "line": "$GPGGA,111500.00,5128.61400,N,00000.03000,W,6,08,1.01,46.5,M,45.4,M,,*79",
+     "fix": null,
+     "hasFix": false
+    }
+   ],
+   "problem": null
+  },
+  {
+   "name": "GN talker, four decimals, part seconds",
+   "steps": [
+    {
+     "line": "$GNRMC,111500.200,A,5128.6140,N,00000.0300,W,0.540,,221226,,,A*42",
+     "fix": null,
+     "hasFix": null
+    },
+    {
+     "line": "$GNGGA,111500.200,5128.6140,N,00000.0300,W,1,08,1.01,46.5,M,45.4,M,,*52",
+     "fix": {
+      "payload": {
+       "lat": 51.4769,
+       "lon": -0.0005
+      },
+      "altitude": 46.5,
+      "speed": 1.00008,
+      "course": null,
+      "satellites": 8,
+      "hdop": 1.01,
+      "quality": 1,
+      "time": "2026-12-22T11:15:00.2Z"
+     },
+     "hasFix": true
+    }
+   ],
+   "problem": null
+  },
+  {
+   "name": "blank lines and a line ending are harmless",
+   "steps": [
+    {
+     "line": "",
+     "fix": null,
+     "hasFix": null
+    },
+    {
+     "line": "$GPRMC,111500.00,A,5128.61400,N,00000.03000,W,0.540,,221226,,,A*6E\r",
+     "fix": null,
+     "hasFix": null
+    },
+    {
+     "line": "  ",
+     "fix": null,
+     "hasFix": null
+    },
+    {
+     "line": "$GPGGA,111500.00,5128.61400,N,00000.03000,W,1,08,1.01,46.5,M,45.4,M,,*7E",
+     "fix": {
+      "payload": {
+       "lat": 51.4769,
+       "lon": -0.0005
+      },
+      "altitude": 46.5,
+      "speed": 1.00008,
+      "course": null,
+      "satellites": 8,
+      "hdop": 1.01,
+      "quality": 1,
+      "time": "2026-12-22T11:15:00Z"
+     },
+     "hasFix": true
+    }
+   ],
+   "problem": null
+  },
+  {
+   "name": "lines cut short or without a checksum",
+   "steps": [
+    {
+     "line": "$GPR",
+     "fix": null,
+     "hasFix": null
+    },
+    {
+     "line": "*",
+     "fix": null,
+     "hasFix": null
+    },
+    {
+     "line": "$GPRMC,111500.00,A",
+     "fix": null,
+     "hasFix": null
+    },
+    {
+     "line": "$GPRMC,111500.00*4D",
+     "fix": null,
+     "hasFix": null
+    },
+    {
+     "line": "$GPGGA,111500.00,5128.61400,N,00000.03000,W,1,08,1.01,46.5,M,45.4,M,,",
+     "fix": null,
+     "hasFix": null
+    },
+    {
+     "line": "$GPGGA,1*ZZ",
+     "fix": null,
+     "hasFix": null
+    }
+   ],
+   "problem": null
+  },
+  {
+   "name": "minutes of 60 or more skip the epoch",
+   "steps": [
+    {
+     "line": "$GPRMC,111500.00,A,5160.00000,N,00000.03000,W,0.540,,221226,,,A*61",
+     "fix": null,
+     "hasFix": null
+    },
+    {
+     "line": "$GPGGA,111500.00,5128.61400,N,00000.03000,W,1,08,1.01,46.5,M,45.4,M,,*7E",
+     "fix": null,
+     "hasFix": null
+    }
+   ],
+   "problem": null
+  },
+  {
+   "name": "20 lines of noise",
+   "steps": [
+    {
+     "line": "\u0001~garbage",
+     "fix": null,
+     "hasFix": null
+    },
+    {
+     "line": "\u0001~garbage",
+     "fix": null,
+     "hasFix": null
+    },
+    {
+     "line": "\u0001~garbage",
+     "fix": null,
+     "hasFix": null
+    },
+    {
+     "line": "\u0001~garbage",
+     "fix": null,
+     "hasFix": null
+    },
+    {
+     "line": "\u0001~garbage",
+     "fix": null,
+     "hasFix": null
+    },
+    {
+     "line": "\u0001~garbage",
+     "fix": null,
+     "hasFix": null
+    },
+    {
+     "line": "\u0001~garbage",
+     "fix": null,
+     "hasFix": null
+    },
+    {
+     "line": "\u0001~garbage",
+     "fix": null,
+     "hasFix": null
+    },
+    {
+     "line": "\u0001~garbage",
+     "fix": null,
+     "hasFix": null
+    },
+    {
+     "line": "\u0001~garbage",
+     "fix": null,
+     "hasFix": null
+    },
+    {
+     "line": "\u0001~garbage",
+     "fix": null,
+     "hasFix": null
+    },
+    {
+     "line": "\u0001~garbage",
+     "fix": null,
+     "hasFix": null
+    },
+    {
+     "line": "\u0001~garbage",
+     "fix": null,
+     "hasFix": null
+    },
+    {
+     "line": "\u0001~garbage",
+     "fix": null,
+     "hasFix": null
+    },
+    {
+     "line": "\u0001~garbage",
+     "fix": null,
+     "hasFix": null
+    },
+    {
+     "line": "\u0001~garbage",
+     "fix": null,
+     "hasFix": null
+    },
+    {
+     "line": "\u0001~garbage",
+     "fix": null,
+     "hasFix": null
+    },
+    {
+     "line": "\u0001~garbage",
+     "fix": null,
+     "hasFix": null
+    },
+    {
+     "line": "\u0001~garbage",
+     "fix": null,
+     "hasFix": null
+    },
+    {
+     "line": "\u0001~garbage",
+     "fix": null,
+     "hasFix": null
+    }
+   ],
+   "problem": "the last 20 lines were not NMEA sentences -- check the baud rate (a NEO-6M starts at 9600) and that the GPS's TX goes to the board's RX pin"
+  },
+  {
+   "name": "19 lines of noise",
+   "steps": [
+    {
+     "line": "garbage",
+     "fix": null,
+     "hasFix": null
+    },
+    {
+     "line": "garbage",
+     "fix": null,
+     "hasFix": null
+    },
+    {
+     "line": "garbage",
+     "fix": null,
+     "hasFix": null
+    },
+    {
+     "line": "garbage",
+     "fix": null,
+     "hasFix": null
+    },
+    {
+     "line": "garbage",
+     "fix": null,
+     "hasFix": null
+    },
+    {
+     "line": "garbage",
+     "fix": null,
+     "hasFix": null
+    },
+    {
+     "line": "garbage",
+     "fix": null,
+     "hasFix": null
+    },
+    {
+     "line": "garbage",
+     "fix": null,
+     "hasFix": null
+    },
+    {
+     "line": "garbage",
+     "fix": null,
+     "hasFix": null
+    },
+    {
+     "line": "garbage",
+     "fix": null,
+     "hasFix": null
+    },
+    {
+     "line": "garbage",
+     "fix": null,
+     "hasFix": null
+    },
+    {
+     "line": "garbage",
+     "fix": null,
+     "hasFix": null
+    },
+    {
+     "line": "garbage",
+     "fix": null,
+     "hasFix": null
+    },
+    {
+     "line": "garbage",
+     "fix": null,
+     "hasFix": null
+    },
+    {
+     "line": "garbage",
+     "fix": null,
+     "hasFix": null
+    },
+    {
+     "line": "garbage",
+     "fix": null,
+     "hasFix": null
+    },
+    {
+     "line": "garbage",
+     "fix": null,
+     "hasFix": null
+    },
+    {
+     "line": "garbage",
+     "fix": null,
+     "hasFix": null
+    },
+    {
+     "line": "garbage",
+     "fix": null,
+     "hasFix": null
+    }
+   ],
+   "problem": null
+  },
+  {
+   "name": "noise clears with one good sentence",
+   "steps": [
+    {
+     "line": "garbage",
+     "fix": null,
+     "hasFix": null
+    },
+    {
+     "line": "garbage",
+     "fix": null,
+     "hasFix": null
+    },
+    {
+     "line": "garbage",
+     "fix": null,
+     "hasFix": null
+    },
+    {
+     "line": "garbage",
+     "fix": null,
+     "hasFix": null
+    },
+    {
+     "line": "garbage",
+     "fix": null,
+     "hasFix": null
+    },
+    {
+     "line": "garbage",
+     "fix": null,
+     "hasFix": null
+    },
+    {
+     "line": "garbage",
+     "fix": null,
+     "hasFix": null
+    },
+    {
+     "line": "garbage",
+     "fix": null,
+     "hasFix": null
+    },
+    {
+     "line": "garbage",
+     "fix": null,
+     "hasFix": null
+    },
+    {
+     "line": "garbage",
+     "fix": null,
+     "hasFix": null
+    },
+    {
+     "line": "garbage",
+     "fix": null,
+     "hasFix": null
+    },
+    {
+     "line": "garbage",
+     "fix": null,
+     "hasFix": null
+    },
+    {
+     "line": "garbage",
+     "fix": null,
+     "hasFix": null
+    },
+    {
+     "line": "garbage",
+     "fix": null,
+     "hasFix": null
+    },
+    {
+     "line": "garbage",
+     "fix": null,
+     "hasFix": null
+    },
+    {
+     "line": "garbage",
+     "fix": null,
+     "hasFix": null
+    },
+    {
+     "line": "garbage",
+     "fix": null,
+     "hasFix": null
+    },
+    {
+     "line": "garbage",
+     "fix": null,
+     "hasFix": null
+    },
+    {
+     "line": "garbage",
+     "fix": null,
+     "hasFix": null
+    },
+    {
+     "line": "garbage",
+     "fix": null,
+     "hasFix": null
+    },
+    {
+     "line": "$GPRMC,111500.00,A,5128.61400,N,00000.03000,W,0.540,,221226,,,A*6E",
+     "fix": null,
+     "hasFix": null
+    }
+   ],
+   "problem": null
+  },
+  {
+   "name": "no GGA",
+   "steps": [
+    {
+     "line": "$GPRMC,111500.00,A,5128.61400,N,00000.03000,W,0.540,,221226,,,A*6E",
+     "fix": null,
+     "hasFix": null
+    },
+    {
+     "line": "$GPRMC,111501.00,A,5128.61400,N,00000.03000,W,0.540,,221226,,,A*6F",
+     "fix": null,
+     "hasFix": null
+    },
+    {
+     "line": "$GPRMC,111502.00,A,5128.61400,N,00000.03000,W,0.540,,221226,,,A*6C",
+     "fix": null,
+     "hasFix": null
+    },
+    {
+     "line": "$GPRMC,111503.00,A,5128.61400,N,00000.03000,W,0.540,,221226,,,A*6D",
+     "fix": null,
+     "hasFix": null
+    },
+    {
+     "line": "$GPRMC,111504.00,A,5128.61400,N,00000.03000,W,0.540,,221226,,,A*6A",
+     "fix": null,
+     "hasFix": null
+    },
+    {
+     "line": "$GPRMC,111505.00,A,5128.61400,N,00000.03000,W,0.540,,221226,,,A*6B",
+     "fix": null,
+     "hasFix": null
+    },
+    {
+     "line": "$GPRMC,111506.00,A,5128.61400,N,00000.03000,W,0.540,,221226,,,A*68",
+     "fix": null,
+     "hasFix": null
+    },
+    {
+     "line": "$GPRMC,111507.00,A,5128.61400,N,00000.03000,W,0.540,,221226,,,A*69",
+     "fix": null,
+     "hasFix": null
+    },
+    {
+     "line": "$GPRMC,111508.00,A,5128.61400,N,00000.03000,W,0.540,,221226,,,A*66",
+     "fix": null,
+     "hasFix": null
+    },
+    {
+     "line": "$GPRMC,111509.00,A,5128.61400,N,00000.03000,W,0.540,,221226,,,A*67",
+     "fix": null,
+     "hasFix": null
+    },
+    {
+     "line": "$GPRMC,111510.00,A,5128.61400,N,00000.03000,W,0.540,,221226,,,A*6F",
+     "fix": null,
+     "hasFix": null
+    },
+    {
+     "line": "$GPRMC,111511.00,A,5128.61400,N,00000.03000,W,0.540,,221226,,,A*6E",
+     "fix": null,
+     "hasFix": null
+    },
+    {
+     "line": "$GPRMC,111512.00,A,5128.61400,N,00000.03000,W,0.540,,221226,,,A*6D",
+     "fix": null,
+     "hasFix": null
+    },
+    {
+     "line": "$GPRMC,111513.00,A,5128.61400,N,00000.03000,W,0.540,,221226,,,A*6C",
+     "fix": null,
+     "hasFix": null
+    },
+    {
+     "line": "$GPRMC,111514.00,A,5128.61400,N,00000.03000,W,0.540,,221226,,,A*6B",
+     "fix": null,
+     "hasFix": null
+    },
+    {
+     "line": "$GPRMC,111515.00,A,5128.61400,N,00000.03000,W,0.540,,221226,,,A*6A",
+     "fix": null,
+     "hasFix": null
+    },
+    {
+     "line": "$GPRMC,111516.00,A,5128.61400,N,00000.03000,W,0.540,,221226,,,A*69",
+     "fix": null,
+     "hasFix": null
+    },
+    {
+     "line": "$GPRMC,111517.00,A,5128.61400,N,00000.03000,W,0.540,,221226,,,A*68",
+     "fix": null,
+     "hasFix": null
+    },
+    {
+     "line": "$GPRMC,111518.00,A,5128.61400,N,00000.03000,W,0.540,,221226,,,A*67",
+     "fix": null,
+     "hasFix": null
+    },
+    {
+     "line": "$GPRMC,111519.00,A,5128.61400,N,00000.03000,W,0.540,,221226,,,A*66",
+     "fix": null,
+     "hasFix": null
+    },
+    {
+     "line": "$GPRMC,111520.00,A,5128.61400,N,00000.03000,W,0.540,,221226,,,A*6C",
+     "fix": null,
+     "hasFix": null
+    },
+    {
+     "line": "$GPRMC,111521.00,A,5128.61400,N,00000.03000,W,0.540,,221226,,,A*6D",
+     "fix": null,
+     "hasFix": null
+    },
+    {
+     "line": "$GPRMC,111522.00,A,5128.61400,N,00000.03000,W,0.540,,221226,,,A*6E",
+     "fix": null,
+     "hasFix": null
+    },
+    {
+     "line": "$GPRMC,111523.00,A,5128.61400,N,00000.03000,W,0.540,,221226,,,A*6F",
+     "fix": null,
+     "hasFix": null
+    },
+    {
+     "line": "$GPRMC,111524.00,A,5128.61400,N,00000.03000,W,0.540,,221226,,,A*68",
+     "fix": null,
+     "hasFix": null
+    },
+    {
+     "line": "$GPRMC,111525.00,A,5128.61400,N,00000.03000,W,0.540,,221226,,,A*69",
+     "fix": null,
+     "hasFix": null
+    },
+    {
+     "line": "$GPRMC,111526.00,A,5128.61400,N,00000.03000,W,0.540,,221226,,,A*6A",
+     "fix": null,
+     "hasFix": null
+    },
+    {
+     "line": "$GPRMC,111527.00,A,5128.61400,N,00000.03000,W,0.540,,221226,,,A*6B",
+     "fix": null,
+     "hasFix": null
+    },
+    {
+     "line": "$GPRMC,111528.00,A,5128.61400,N,00000.03000,W,0.540,,221226,,,A*64",
+     "fix": null,
+     "hasFix": null
+    },
+    {
+     "line": "$GPRMC,111529.00,A,5128.61400,N,00000.03000,W,0.540,,221226,,,A*65",
+     "fix": null,
+     "hasFix": null
+    },
+    {
+     "line": "$GPRMC,111530.00,A,5128.61400,N,00000.03000,W,0.540,,221226,,,A*6D",
+     "fix": null,
+     "hasFix": null
+    },
+    {
+     "line": "$GPRMC,111531.00,A,5128.61400,N,00000.03000,W,0.540,,221226,,,A*6C",
+     "fix": null,
+     "hasFix": null
+    },
+    {
+     "line": "$GPRMC,111532.00,A,5128.61400,N,00000.03000,W,0.540,,221226,,,A*6F",
+     "fix": null,
+     "hasFix": null
+    },
+    {
+     "line": "$GPRMC,111533.00,A,5128.61400,N,00000.03000,W,0.540,,221226,,,A*6E",
+     "fix": null,
+     "hasFix": null
+    },
+    {
+     "line": "$GPRMC,111534.00,A,5128.61400,N,00000.03000,W,0.540,,221226,,,A*69",
+     "fix": null,
+     "hasFix": null
+    },
+    {
+     "line": "$GPRMC,111535.00,A,5128.61400,N,00000.03000,W,0.540,,221226,,,A*68",
+     "fix": null,
+     "hasFix": null
+    },
+    {
+     "line": "$GPRMC,111536.00,A,5128.61400,N,00000.03000,W,0.540,,221226,,,A*6B",
+     "fix": null,
+     "hasFix": null
+    },
+    {
+     "line": "$GPRMC,111537.00,A,5128.61400,N,00000.03000,W,0.540,,221226,,,A*6A",
+     "fix": null,
+     "hasFix": null
+    },
+    {
+     "line": "$GPRMC,111538.00,A,5128.61400,N,00000.03000,W,0.540,,221226,,,A*65",
+     "fix": null,
+     "hasFix": null
+    },
+    {
+     "line": "$GPRMC,111539.00,A,5128.61400,N,00000.03000,W,0.540,,221226,,,A*64",
+     "fix": null,
+     "hasFix": null
+    },
+    {
+     "line": "$GPRMC,111540.00,A,5128.61400,N,00000.03000,W,0.540,,221226,,,A*6A",
+     "fix": null,
+     "hasFix": null
+    },
+    {
+     "line": "$GPRMC,111541.00,A,5128.61400,N,00000.03000,W,0.540,,221226,,,A*6B",
+     "fix": null,
+     "hasFix": null
+    },
+    {
+     "line": "$GPRMC,111542.00,A,5128.61400,N,00000.03000,W,0.540,,221226,,,A*68",
+     "fix": null,
+     "hasFix": null
+    },
+    {
+     "line": "$GPRMC,111543.00,A,5128.61400,N,00000.03000,W,0.540,,221226,,,A*69",
+     "fix": null,
+     "hasFix": null
+    },
+    {
+     "line": "$GPRMC,111544.00,A,5128.61400,N,00000.03000,W,0.540,,221226,,,A*6E",
+     "fix": null,
+     "hasFix": null
+    },
+    {
+     "line": "$GPRMC,111545.00,A,5128.61400,N,00000.03000,W,0.540,,221226,,,A*6F",
+     "fix": null,
+     "hasFix": null
+    },
+    {
+     "line": "$GPRMC,111546.00,A,5128.61400,N,00000.03000,W,0.540,,221226,,,A*6C",
+     "fix": null,
+     "hasFix": null
+    },
+    {
+     "line": "$GPRMC,111547.00,A,5128.61400,N,00000.03000,W,0.540,,221226,,,A*6D",
+     "fix": null,
+     "hasFix": null
+    },
+    {
+     "line": "$GPRMC,111548.00,A,5128.61400,N,00000.03000,W,0.540,,221226,,,A*62",
+     "fix": null,
+     "hasFix": null
+    },
+    {
+     "line": "$GPRMC,111549.00,A,5128.61400,N,00000.03000,W,0.540,,221226,,,A*63",
+     "fix": null,
+     "hasFix": null
+    },
+    {
+     "line": "$GPRMC,111550.00,A,5128.61400,N,00000.03000,W,0.540,,221226,,,A*6B",
+     "fix": null,
+     "hasFix": null
+    },
+    {
+     "line": "$GPRMC,111551.00,A,5128.61400,N,00000.03000,W,0.540,,221226,,,A*6A",
+     "fix": null,
+     "hasFix": null
+    },
+    {
+     "line": "$GPRMC,111552.00,A,5128.61400,N,00000.03000,W,0.540,,221226,,,A*69",
+     "fix": null,
+     "hasFix": null
+    },
+    {
+     "line": "$GPRMC,111553.00,A,5128.61400,N,00000.03000,W,0.540,,221226,,,A*68",
+     "fix": null,
+     "hasFix": null
+    },
+    {
+     "line": "$GPRMC,111554.00,A,5128.61400,N,00000.03000,W,0.540,,221226,,,A*6F",
+     "fix": null,
+     "hasFix": null
+    },
+    {
+     "line": "$GPRMC,111555.00,A,5128.61400,N,00000.03000,W,0.540,,221226,,,A*6E",
+     "fix": null,
+     "hasFix": null
+    },
+    {
+     "line": "$GPRMC,111556.00,A,5128.61400,N,00000.03000,W,0.540,,221226,,,A*6D",
+     "fix": null,
+     "hasFix": null
+    },
+    {
+     "line": "$GPRMC,111557.00,A,5128.61400,N,00000.03000,W,0.540,,221226,,,A*6C",
+     "fix": null,
+     "hasFix": null
+    },
+    {
+     "line": "$GPRMC,111558.00,A,5128.61400,N,00000.03000,W,0.540,,221226,,,A*63",
+     "fix": null,
+     "hasFix": null
+    },
+    {
+     "line": "$GPRMC,111559.00,A,5128.61400,N,00000.03000,W,0.540,,221226,,,A*62",
+     "fix": null,
+     "hasFix": null
+    }
+   ],
+   "problem": "no GGA sentence in the last 60 sentences -- the node needs both RMC and GGA: turn them on in the receiver"
+  },
+  {
+   "name": "neither",
+   "steps": [
+    {
+     "line": "$GPVTG,,,,,,,,,N*30",
+     "fix": null,
+     "hasFix": null
+    },
+    {
+     "line": "$GPVTG,,,,,,,,,N*30",
+     "fix": null,
+     "hasFix": null
+    },
+    {
+     "line": "$GPVTG,,,,,,,,,N*30",
+     "fix": null,
+     "hasFix": null
+    },
+    {
+     "line": "$GPVTG,,,,,,,,,N*30",
+     "fix": null,
+     "hasFix": null
+    },
+    {
+     "line": "$GPVTG,,,,,,,,,N*30",
+     "fix": null,
+     "hasFix": null
+    },
+    {
+     "line": "$GPVTG,,,,,,,,,N*30",
+     "fix": null,
+     "hasFix": null
+    },
+    {
+     "line": "$GPVTG,,,,,,,,,N*30",
+     "fix": null,
+     "hasFix": null
+    },
+    {
+     "line": "$GPVTG,,,,,,,,,N*30",
+     "fix": null,
+     "hasFix": null
+    },
+    {
+     "line": "$GPVTG,,,,,,,,,N*30",
+     "fix": null,
+     "hasFix": null
+    },
+    {
+     "line": "$GPVTG,,,,,,,,,N*30",
+     "fix": null,
+     "hasFix": null
+    },
+    {
+     "line": "$GPVTG,,,,,,,,,N*30",
+     "fix": null,
+     "hasFix": null
+    },
+    {
+     "line": "$GPVTG,,,,,,,,,N*30",
+     "fix": null,
+     "hasFix": null
+    },
+    {
+     "line": "$GPVTG,,,,,,,,,N*30",
+     "fix": null,
+     "hasFix": null
+    },
+    {
+     "line": "$GPVTG,,,,,,,,,N*30",
+     "fix": null,
+     "hasFix": null
+    },
+    {
+     "line": "$GPVTG,,,,,,,,,N*30",
+     "fix": null,
+     "hasFix": null
+    },
+    {
+     "line": "$GPVTG,,,,,,,,,N*30",
+     "fix": null,
+     "hasFix": null
+    },
+    {
+     "line": "$GPVTG,,,,,,,,,N*30",
+     "fix": null,
+     "hasFix": null
+    },
+    {
+     "line": "$GPVTG,,,,,,,,,N*30",
+     "fix": null,
+     "hasFix": null
+    },
+    {
+     "line": "$GPVTG,,,,,,,,,N*30",
+     "fix": null,
+     "hasFix": null
+    },
+    {
+     "line": "$GPVTG,,,,,,,,,N*30",
+     "fix": null,
+     "hasFix": null
+    },
+    {
+     "line": "$GPVTG,,,,,,,,,N*30",
+     "fix": null,
+     "hasFix": null
+    },
+    {
+     "line": "$GPVTG,,,,,,,,,N*30",
+     "fix": null,
+     "hasFix": null
+    },
+    {
+     "line": "$GPVTG,,,,,,,,,N*30",
+     "fix": null,
+     "hasFix": null
+    },
+    {
+     "line": "$GPVTG,,,,,,,,,N*30",
+     "fix": null,
+     "hasFix": null
+    },
+    {
+     "line": "$GPVTG,,,,,,,,,N*30",
+     "fix": null,
+     "hasFix": null
+    },
+    {
+     "line": "$GPVTG,,,,,,,,,N*30",
+     "fix": null,
+     "hasFix": null
+    },
+    {
+     "line": "$GPVTG,,,,,,,,,N*30",
+     "fix": null,
+     "hasFix": null
+    },
+    {
+     "line": "$GPVTG,,,,,,,,,N*30",
+     "fix": null,
+     "hasFix": null
+    },
+    {
+     "line": "$GPVTG,,,,,,,,,N*30",
+     "fix": null,
+     "hasFix": null
+    },
+    {
+     "line": "$GPVTG,,,,,,,,,N*30",
+     "fix": null,
+     "hasFix": null
+    },
+    {
+     "line": "$GPVTG,,,,,,,,,N*30",
+     "fix": null,
+     "hasFix": null
+    },
+    {
+     "line": "$GPVTG,,,,,,,,,N*30",
+     "fix": null,
+     "hasFix": null
+    },
+    {
+     "line": "$GPVTG,,,,,,,,,N*30",
+     "fix": null,
+     "hasFix": null
+    },
+    {
+     "line": "$GPVTG,,,,,,,,,N*30",
+     "fix": null,
+     "hasFix": null
+    },
+    {
+     "line": "$GPVTG,,,,,,,,,N*30",
+     "fix": null,
+     "hasFix": null
+    },
+    {
+     "line": "$GPVTG,,,,,,,,,N*30",
+     "fix": null,
+     "hasFix": null
+    },
+    {
+     "line": "$GPVTG,,,,,,,,,N*30",
+     "fix": null,
+     "hasFix": null
+    },
+    {
+     "line": "$GPVTG,,,,,,,,,N*30",
+     "fix": null,
+     "hasFix": null
+    },
+    {
+     "line": "$GPVTG,,,,,,,,,N*30",
+     "fix": null,
+     "hasFix": null
+    },
+    {
+     "line": "$GPVTG,,,,,,,,,N*30",
+     "fix": null,
+     "hasFix": null
+    },
+    {
+     "line": "$GPVTG,,,,,,,,,N*30",
+     "fix": null,
+     "hasFix": null
+    },
+    {
+     "line": "$GPVTG,,,,,,,,,N*30",
+     "fix": null,
+     "hasFix": null
+    },
+    {
+     "line": "$GPVTG,,,,,,,,,N*30",
+     "fix": null,
+     "hasFix": null
+    },
+    {
+     "line": "$GPVTG,,,,,,,,,N*30",
+     "fix": null,
+     "hasFix": null
+    },
+    {
+     "line": "$GPVTG,,,,,,,,,N*30",
+     "fix": null,
+     "hasFix": null
+    },
+    {
+     "line": "$GPVTG,,,,,,,,,N*30",
+     "fix": null,
+     "hasFix": null
+    },
+    {
+     "line": "$GPVTG,,,,,,,,,N*30",
+     "fix": null,
+     "hasFix": null
+    },
+    {
+     "line": "$GPVTG,,,,,,,,,N*30",
+     "fix": null,
+     "hasFix": null
+    },
+    {
+     "line": "$GPVTG,,,,,,,,,N*30",
+     "fix": null,
+     "hasFix": null
+    },
+    {
+     "line": "$GPVTG,,,,,,,,,N*30",
+     "fix": null,
+     "hasFix": null
+    },
+    {
+     "line": "$GPVTG,,,,,,,,,N*30",
+     "fix": null,
+     "hasFix": null
+    },
+    {
+     "line": "$GPVTG,,,,,,,,,N*30",
+     "fix": null,
+     "hasFix": null
+    },
+    {
+     "line": "$GPVTG,,,,,,,,,N*30",
+     "fix": null,
+     "hasFix": null
+    },
+    {
+     "line": "$GPVTG,,,,,,,,,N*30",
+     "fix": null,
+     "hasFix": null
+    },
+    {
+     "line": "$GPVTG,,,,,,,,,N*30",
+     "fix": null,
+     "hasFix": null
+    },
+    {
+     "line": "$GPVTG,,,,,,,,,N*30",
+     "fix": null,
+     "hasFix": null
+    },
+    {
+     "line": "$GPVTG,,,,,,,,,N*30",
+     "fix": null,
+     "hasFix": null
+    },
+    {
+     "line": "$GPVTG,,,,,,,,,N*30",
+     "fix": null,
+     "hasFix": null
+    },
+    {
+     "line": "$GPVTG,,,,,,,,,N*30",
+     "fix": null,
+     "hasFix": null
+    },
+    {
+     "line": "$GPVTG,,,,,,,,,N*30",
+     "fix": null,
+     "hasFix": null
+    }
+   ],
+   "problem": "no RMC or GGA sentence in the last 60 sentences -- the node needs both RMC and GGA: turn them on in the receiver"
+  },
+  {
+   "name": "no GGA, then it is turned on",
+   "steps": [
+    {
+     "line": "$GPRMC,111500.00,A,5128.61400,N,00000.03000,W,0.540,,221226,,,A*6E",
+     "fix": null,
+     "hasFix": null
+    },
+    {
+     "line": "$GPRMC,111501.00,A,5128.61400,N,00000.03000,W,0.540,,221226,,,A*6F",
+     "fix": null,
+     "hasFix": null
+    },
+    {
+     "line": "$GPRMC,111502.00,A,5128.61400,N,00000.03000,W,0.540,,221226,,,A*6C",
+     "fix": null,
+     "hasFix": null
+    },
+    {
+     "line": "$GPRMC,111503.00,A,5128.61400,N,00000.03000,W,0.540,,221226,,,A*6D",
+     "fix": null,
+     "hasFix": null
+    },
+    {
+     "line": "$GPRMC,111504.00,A,5128.61400,N,00000.03000,W,0.540,,221226,,,A*6A",
+     "fix": null,
+     "hasFix": null
+    },
+    {
+     "line": "$GPRMC,111505.00,A,5128.61400,N,00000.03000,W,0.540,,221226,,,A*6B",
+     "fix": null,
+     "hasFix": null
+    },
+    {
+     "line": "$GPRMC,111506.00,A,5128.61400,N,00000.03000,W,0.540,,221226,,,A*68",
+     "fix": null,
+     "hasFix": null
+    },
+    {
+     "line": "$GPRMC,111507.00,A,5128.61400,N,00000.03000,W,0.540,,221226,,,A*69",
+     "fix": null,
+     "hasFix": null
+    },
+    {
+     "line": "$GPRMC,111508.00,A,5128.61400,N,00000.03000,W,0.540,,221226,,,A*66",
+     "fix": null,
+     "hasFix": null
+    },
+    {
+     "line": "$GPRMC,111509.00,A,5128.61400,N,00000.03000,W,0.540,,221226,,,A*67",
+     "fix": null,
+     "hasFix": null
+    },
+    {
+     "line": "$GPRMC,111510.00,A,5128.61400,N,00000.03000,W,0.540,,221226,,,A*6F",
+     "fix": null,
+     "hasFix": null
+    },
+    {
+     "line": "$GPRMC,111511.00,A,5128.61400,N,00000.03000,W,0.540,,221226,,,A*6E",
+     "fix": null,
+     "hasFix": null
+    },
+    {
+     "line": "$GPRMC,111512.00,A,5128.61400,N,00000.03000,W,0.540,,221226,,,A*6D",
+     "fix": null,
+     "hasFix": null
+    },
+    {
+     "line": "$GPRMC,111513.00,A,5128.61400,N,00000.03000,W,0.540,,221226,,,A*6C",
+     "fix": null,
+     "hasFix": null
+    },
+    {
+     "line": "$GPRMC,111514.00,A,5128.61400,N,00000.03000,W,0.540,,221226,,,A*6B",
+     "fix": null,
+     "hasFix": null
+    },
+    {
+     "line": "$GPRMC,111515.00,A,5128.61400,N,00000.03000,W,0.540,,221226,,,A*6A",
+     "fix": null,
+     "hasFix": null
+    },
+    {
+     "line": "$GPRMC,111516.00,A,5128.61400,N,00000.03000,W,0.540,,221226,,,A*69",
+     "fix": null,
+     "hasFix": null
+    },
+    {
+     "line": "$GPRMC,111517.00,A,5128.61400,N,00000.03000,W,0.540,,221226,,,A*68",
+     "fix": null,
+     "hasFix": null
+    },
+    {
+     "line": "$GPRMC,111518.00,A,5128.61400,N,00000.03000,W,0.540,,221226,,,A*67",
+     "fix": null,
+     "hasFix": null
+    },
+    {
+     "line": "$GPRMC,111519.00,A,5128.61400,N,00000.03000,W,0.540,,221226,,,A*66",
+     "fix": null,
+     "hasFix": null
+    },
+    {
+     "line": "$GPRMC,111520.00,A,5128.61400,N,00000.03000,W,0.540,,221226,,,A*6C",
+     "fix": null,
+     "hasFix": null
+    },
+    {
+     "line": "$GPRMC,111521.00,A,5128.61400,N,00000.03000,W,0.540,,221226,,,A*6D",
+     "fix": null,
+     "hasFix": null
+    },
+    {
+     "line": "$GPRMC,111522.00,A,5128.61400,N,00000.03000,W,0.540,,221226,,,A*6E",
+     "fix": null,
+     "hasFix": null
+    },
+    {
+     "line": "$GPRMC,111523.00,A,5128.61400,N,00000.03000,W,0.540,,221226,,,A*6F",
+     "fix": null,
+     "hasFix": null
+    },
+    {
+     "line": "$GPRMC,111524.00,A,5128.61400,N,00000.03000,W,0.540,,221226,,,A*68",
+     "fix": null,
+     "hasFix": null
+    },
+    {
+     "line": "$GPRMC,111525.00,A,5128.61400,N,00000.03000,W,0.540,,221226,,,A*69",
+     "fix": null,
+     "hasFix": null
+    },
+    {
+     "line": "$GPRMC,111526.00,A,5128.61400,N,00000.03000,W,0.540,,221226,,,A*6A",
+     "fix": null,
+     "hasFix": null
+    },
+    {
+     "line": "$GPRMC,111527.00,A,5128.61400,N,00000.03000,W,0.540,,221226,,,A*6B",
+     "fix": null,
+     "hasFix": null
+    },
+    {
+     "line": "$GPRMC,111528.00,A,5128.61400,N,00000.03000,W,0.540,,221226,,,A*64",
+     "fix": null,
+     "hasFix": null
+    },
+    {
+     "line": "$GPRMC,111529.00,A,5128.61400,N,00000.03000,W,0.540,,221226,,,A*65",
+     "fix": null,
+     "hasFix": null
+    },
+    {
+     "line": "$GPRMC,111530.00,A,5128.61400,N,00000.03000,W,0.540,,221226,,,A*6D",
+     "fix": null,
+     "hasFix": null
+    },
+    {
+     "line": "$GPRMC,111531.00,A,5128.61400,N,00000.03000,W,0.540,,221226,,,A*6C",
+     "fix": null,
+     "hasFix": null
+    },
+    {
+     "line": "$GPRMC,111532.00,A,5128.61400,N,00000.03000,W,0.540,,221226,,,A*6F",
+     "fix": null,
+     "hasFix": null
+    },
+    {
+     "line": "$GPRMC,111533.00,A,5128.61400,N,00000.03000,W,0.540,,221226,,,A*6E",
+     "fix": null,
+     "hasFix": null
+    },
+    {
+     "line": "$GPRMC,111534.00,A,5128.61400,N,00000.03000,W,0.540,,221226,,,A*69",
+     "fix": null,
+     "hasFix": null
+    },
+    {
+     "line": "$GPRMC,111535.00,A,5128.61400,N,00000.03000,W,0.540,,221226,,,A*68",
+     "fix": null,
+     "hasFix": null
+    },
+    {
+     "line": "$GPRMC,111536.00,A,5128.61400,N,00000.03000,W,0.540,,221226,,,A*6B",
+     "fix": null,
+     "hasFix": null
+    },
+    {
+     "line": "$GPRMC,111537.00,A,5128.61400,N,00000.03000,W,0.540,,221226,,,A*6A",
+     "fix": null,
+     "hasFix": null
+    },
+    {
+     "line": "$GPRMC,111538.00,A,5128.61400,N,00000.03000,W,0.540,,221226,,,A*65",
+     "fix": null,
+     "hasFix": null
+    },
+    {
+     "line": "$GPRMC,111539.00,A,5128.61400,N,00000.03000,W,0.540,,221226,,,A*64",
+     "fix": null,
+     "hasFix": null
+    },
+    {
+     "line": "$GPRMC,111540.00,A,5128.61400,N,00000.03000,W,0.540,,221226,,,A*6A",
+     "fix": null,
+     "hasFix": null
+    },
+    {
+     "line": "$GPRMC,111541.00,A,5128.61400,N,00000.03000,W,0.540,,221226,,,A*6B",
+     "fix": null,
+     "hasFix": null
+    },
+    {
+     "line": "$GPRMC,111542.00,A,5128.61400,N,00000.03000,W,0.540,,221226,,,A*68",
+     "fix": null,
+     "hasFix": null
+    },
+    {
+     "line": "$GPRMC,111543.00,A,5128.61400,N,00000.03000,W,0.540,,221226,,,A*69",
+     "fix": null,
+     "hasFix": null
+    },
+    {
+     "line": "$GPRMC,111544.00,A,5128.61400,N,00000.03000,W,0.540,,221226,,,A*6E",
+     "fix": null,
+     "hasFix": null
+    },
+    {
+     "line": "$GPRMC,111545.00,A,5128.61400,N,00000.03000,W,0.540,,221226,,,A*6F",
+     "fix": null,
+     "hasFix": null
+    },
+    {
+     "line": "$GPRMC,111546.00,A,5128.61400,N,00000.03000,W,0.540,,221226,,,A*6C",
+     "fix": null,
+     "hasFix": null
+    },
+    {
+     "line": "$GPRMC,111547.00,A,5128.61400,N,00000.03000,W,0.540,,221226,,,A*6D",
+     "fix": null,
+     "hasFix": null
+    },
+    {
+     "line": "$GPRMC,111548.00,A,5128.61400,N,00000.03000,W,0.540,,221226,,,A*62",
+     "fix": null,
+     "hasFix": null
+    },
+    {
+     "line": "$GPRMC,111549.00,A,5128.61400,N,00000.03000,W,0.540,,221226,,,A*63",
+     "fix": null,
+     "hasFix": null
+    },
+    {
+     "line": "$GPRMC,111550.00,A,5128.61400,N,00000.03000,W,0.540,,221226,,,A*6B",
+     "fix": null,
+     "hasFix": null
+    },
+    {
+     "line": "$GPRMC,111551.00,A,5128.61400,N,00000.03000,W,0.540,,221226,,,A*6A",
+     "fix": null,
+     "hasFix": null
+    },
+    {
+     "line": "$GPRMC,111552.00,A,5128.61400,N,00000.03000,W,0.540,,221226,,,A*69",
+     "fix": null,
+     "hasFix": null
+    },
+    {
+     "line": "$GPRMC,111553.00,A,5128.61400,N,00000.03000,W,0.540,,221226,,,A*68",
+     "fix": null,
+     "hasFix": null
+    },
+    {
+     "line": "$GPRMC,111554.00,A,5128.61400,N,00000.03000,W,0.540,,221226,,,A*6F",
+     "fix": null,
+     "hasFix": null
+    },
+    {
+     "line": "$GPRMC,111555.00,A,5128.61400,N,00000.03000,W,0.540,,221226,,,A*6E",
+     "fix": null,
+     "hasFix": null
+    },
+    {
+     "line": "$GPRMC,111556.00,A,5128.61400,N,00000.03000,W,0.540,,221226,,,A*6D",
+     "fix": null,
+     "hasFix": null
+    },
+    {
+     "line": "$GPRMC,111557.00,A,5128.61400,N,00000.03000,W,0.540,,221226,,,A*6C",
+     "fix": null,
+     "hasFix": null
+    },
+    {
+     "line": "$GPRMC,111558.00,A,5128.61400,N,00000.03000,W,0.540,,221226,,,A*63",
+     "fix": null,
+     "hasFix": null
+    },
+    {
+     "line": "$GPRMC,111559.00,A,5128.61400,N,00000.03000,W,0.540,,221226,,,A*62",
+     "fix": null,
+     "hasFix": null
+    },
+    {
+     "line": "$GPGGA,111559.00,5128.61400,N,00000.03000,W,1,08,1.01,46.5,M,45.4,M,,*72",
+     "fix": {
+      "payload": {
+       "lat": 51.4769,
+       "lon": -0.0005
+      },
+      "altitude": 46.5,
+      "speed": 1.00008,
+      "course": null,
+      "satellites": 8,
+      "hdop": 1.01,
+      "quality": 1,
+      "time": "2026-12-22T11:15:59Z"
+     },
+     "hasFix": true
+    }
+   ],
+   "problem": null
+  }
+ ]
+}

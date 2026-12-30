@@ -42,6 +42,11 @@
       "url": "vl53l0x/docs/how-it-works.md"
     },
     {
+      "intent": "Make sense of what a serial device sends, on top of the built-in uart in node",
+      "title": "neo6m: how it works",
+      "url": "neo6m/docs/how-it-works.md"
+    },
+    {
       "intent": "Test a node set: compile cases, its library off the board, a board pass; a harness to copy",
       "title": "Testing custom nodes",
       "url": "docs/testing-custom-nodes.md"
@@ -62,6 +67,10 @@
     },
     "vl53l0x/vl53l0x": {
       "intents": ["Measure a distance", "Detect something in front of the board", "Read a VL53L0X time-of-flight sensor"]
+    },
+    "neo6m/gps_fix": {
+      "intents": ["Find where the board is", "Read a u-blox NEO-6M or another NMEA GPS", "Get speed, altitude or UTC time from a GPS"],
+      "note": "Wire the built-in uart in node (ThingStudio v0.18.0 or later), set to lines, into it."
     }
   },
   "pointers": {

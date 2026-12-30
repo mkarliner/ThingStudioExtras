@@ -1,0 +1,19 @@
+{
+  "formatVersion": "1.0",
+  "id": "neo6m",
+  "name": "NEO-6M GPS",
+  "summary": "A node that turns the NMEA lines from a u-blox NEO-6M, or another GPS receiver, into positions.",
+  "docs": "https://github.com/mkarliner/ThingStudioExtras/tree/main/neo6m",
+  "version": "0.1.0",
+  "requires": {
+    "flow-file": "1.0",
+    "library-format": "1.0",
+    "node-descriptor": "2.1",
+    "runtime-api": "1.0"
+  },
+  "contains": [
+    "custom-nodes",
+    "examples"
+  ],
+  "hasCode": true
+}

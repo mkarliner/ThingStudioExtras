@@ -1,0 +1,111 @@
+{
+  "formatVersion": 1,
+  "flowName": "gps debug",
+  "nodes": [
+    {
+      "id": "note",
+      "type": "thingstudio/comment",
+      "properties": {
+        "text": "NEO-6M breakout: VCC to 3V3, GND to GND, TX to GPIO 7, RX to GPIO 10. Needs the neo6m custom nodes from ThingStudioExtras. The first fix can take minutes, with a view of the sky.",
+        "width": 44,
+        "lines": 5
+      }
+    },
+    {
+      "id": "gps",
+      "type": "thingstudio/uart_in",
+      "properties": {
+        "uartConfigId": "uart1",
+        "mode": "lines",
+        "skipBlank": true
+      }
+    },
+    {
+      "id": "fix",
+      "type": "neo6m/gps_fix",
+      "properties": {}
+    },
+    {
+      "id": "position",
+      "type": "thingstudio/debug",
+      "properties": {
+        "fullMessage": true
+      }
+    },
+    {
+      "id": "hasfix",
+      "type": "thingstudio/debug",
+      "properties": {
+        "fullMessage": false
+      }
+    }
+  ],
+  "edges": [
+    [
+      "gps",
+      0,
+      "fix",
+      0
+    ],
+    [
+      "fix",
+      0,
+      "position",
+      0
+    ],
+    [
+      "fix",
+      1,
+      "hasfix",
+      0
+    ]
+  ],
+  "configs": [
+    {
+      "id": "uart1",
+      "type": "thingstudio/config/uart",
+      "properties": {
+        "bus": 1,
+        "tx": 10,
+        "rx": 7,
+        "baudrate": 9600,
+        "bits": "8",
+        "parity": "none",
+        "stop": "1",
+        "rxbuf": 1024
+      }
+    }
+  ],
+  "layout": {
+    "note": {
+      "pos": [
+        0,
+        0
+      ]
+    },
+    "gps": {
+      "pos": [
+        0,
+        160
+      ]
+    },
+    "fix": {
+      "pos": [
+        220,
+        160
+      ]
+    },
+    "position": {
+      "pos": [
+        440,
+        130
+      ]
+    },
+    "hasfix": {
+      "pos": [
+        440,
+        220
+      ]
+    }
+  }
+}
