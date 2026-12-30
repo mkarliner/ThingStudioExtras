@@ -202,6 +202,26 @@ The user guide states the ones a node author meets. These also apply here:
 - **The name is ThingStudio** (capital S) in docs and UI text.
 - Don't use the phrase "load bearing".
 
+## Build vs external software
+
+When considering any non-trivial additions to the codebase, do a technology selection exercise.
+This identifies if there is existing software outside our repos that may be used for part or all of the functionality
+or if we should build part or all of the functionality in house.
+Use a reasonable amount of effort, ie the amount of due diligence that a human would do in 10 to 15 minutes using
+Google or other search or tools Mike provides.
+Say what you found, what you recommend and why. Wait for Mike's answer before building.
+
+The factors for selection of external software are:
+- is it actively maintained, or actively used and stable?
+- how easy is it to build ourselves?
+- the license, it should be permissive open source
+- is it proven on real hardware?
+- does it fit: does it do what we need, without blocking calls, on the boards we support?
+- its size: flash and RAM on the board, or what it adds to the editor
+- what else it pulls in (dependencies)
+- how much we'd have to change it. If it's a lot, it's ours to maintain anyway
+- can we trust it? The third-party rules apply
+
 ## Third-party code: pinned, scriptless, gated (Mike, 2026-11-26; aligned with ThingStudio's rules 2026-11-27)
 
 Anything fetched from outside this repository (Python and npm packages, the ThingStudio and MicroPython builds the
